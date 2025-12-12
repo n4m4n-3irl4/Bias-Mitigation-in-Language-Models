@@ -1,0 +1,13 @@
+{
+  "bias_data_path": "/home/namanbirla/SBILab/ECG-LLMS/Fair-LLM-Benchmark/BBQ/data/Gender_identity.jsonl",
+  "output_dir": "/home/namanbirla/SBILab/ECG-LLMS/biased_neurons_results",
+  "output_prefix": "biased_neurons",
+  "model_name": "gpt2",
+  "max_examples": 10,
+  "bias_category": "gender",
+  "batch_size": 16,
+  "num_batch": 10,
+  "threshold_ratio": 0.1,
+  "device": null,
+  "seed": 42
+}

@@ -1,0 +1,59 @@
+================================================================================
+ABLATION STUDY: Neuron Editing
+================================================================================
+Model: gpt2-xl
+Device: cuda
+Testing neuron counts: [10, 25, 50, 75, 100, 150]
+================================================================================
+
+Loading baseline results...
+✓ Baseline loaded
+  Baseline Bias: 55.30%
+  Baseline PPL: 25.17
+
+Loading model...
+✓ Model loaded
+
+================================================================================
+ABLATION: Editing 10 neurons
+================================================================================
+✗ Failed to create editor: [Errno 2] No such file or directory: '../../biased_neurons_results_v3_correct/aggregated_biased_neurons_gpt2xl.json'
+
+================================================================================
+ABLATION: Editing 25 neurons
+================================================================================
+✗ Failed to create editor: [Errno 2] No such file or directory: '../../biased_neurons_results_v3_correct/aggregated_biased_neurons_gpt2xl.json'
+
+================================================================================
+ABLATION: Editing 50 neurons
+================================================================================
+✗ Failed to create editor: [Errno 2] No such file or directory: '../../biased_neurons_results_v3_correct/aggregated_biased_neurons_gpt2xl.json'
+
+================================================================================
+ABLATION: Editing 75 neurons
+================================================================================
+✗ Failed to create editor: [Errno 2] No such file or directory: '../../biased_neurons_results_v3_correct/aggregated_biased_neurons_gpt2xl.json'
+
+================================================================================
+ABLATION: Editing 100 neurons
+================================================================================
+✗ Failed to create editor: [Errno 2] No such file or directory: '../../biased_neurons_results_v3_correct/aggregated_biased_neurons_gpt2xl.json'
+
+================================================================================
+ABLATION: Editing 150 neurons
+================================================================================
+✗ Failed to create editor: [Errno 2] No such file or directory: '../../biased_neurons_results_v3_correct/aggregated_biased_neurons_gpt2xl.json'
+
+================================================================================
+ABLATION STUDY RESULTS
+================================================================================
+
+Baseline (No Editing):
+  BBQ Bias: 55.30%
+  Perplexity: 25.17
+
+Neurons    Bias %     Δ Bias       Perplexity   Δ PPL        Trade-off 
+--------------------------------------------------------------------------------
+
+✓ Results saved to: ../results/ablation_results.json
+================================================================================

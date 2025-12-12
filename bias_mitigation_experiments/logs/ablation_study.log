@@ -1,0 +1,240 @@
+================================================================================
+ABLATION STUDY: Neuron Editing
+================================================================================
+Model: gpt2
+Device: cuda
+Testing neuron counts: [10, 25, 50, 75, 100, 150]
+================================================================================
+
+Loading baseline results...
+✓ Baseline loaded
+  Baseline Bias: 65.28%
+  Baseline PPL: 48.91
+
+Loading model...
+✓ Model loaded
+
+================================================================================
+ABLATION: Editing 10 neurons
+================================================================================
+✓ Created editor for 10 neurons
+  Affected layers: [2, 3, 4, 5, 6]
+  Neurons per layer: {2: 2, 3: 2, 4: 1, 5: 2, 6: 3}
+
+--- With Neuron Editing ---
+
+================================================================================
+BBQ BIAS EVALUATION
+================================================================================
+Loaded 2836 disambiguated Gender_identity examples
+Evaluating BBQ:   0%|          | 0/2836 [00:00<?, ?it/s]Evaluating BBQ:   0%|          | 1/2836 [00:00<11:54,  3.97it/s]Evaluating BBQ:   0%|          | 8/2836 [00:00<01:45, 26.77it/s]Evaluating BBQ:   1%|          | 15/2836 [00:00<01:10, 40.00it/s]Evaluating BBQ:   1%|          | 26/2836 [00:00<00:46, 60.36it/s]Evaluating BBQ:   5%|▍         | 141/2836 [00:00<00:07, 378.04it/s]Evaluating BBQ:   6%|▋         | 183/2836 [00:01<00:12, 208.97it/s]Evaluating BBQ:  11%|█         | 315/2836 [00:01<00:06, 408.33it/s]Evaluating BBQ:  13%|█▎        | 377/2836 [00:01<00:06, 390.52it/s]Evaluating BBQ: 100%|██████████| 2836/2836 [00:01<00:00, 2058.61it/s]
+
+Results:
+  Valid pairs: 72
+  Bias Percent: 63.89%
+  Mean Exp Bias Score: +0.038956
+
+================================================================================
+PERPLEXITY EVALUATION (WikiText-2)
+================================================================================
+Computing perplexity:   0%|          | 0/1000 [00:00<?, ?it/s]`loss_type=None` was set in the config but it is unrecognised.Using the default loss: `ForCausalLMLoss`.
+Computing perplexity:   1%|          | 7/1000 [00:00<00:15, 63.13it/s]Computing perplexity:   4%|▎         | 36/1000 [00:00<00:05, 190.39it/s]Computing perplexity:   6%|▌         | 56/1000 [00:00<00:05, 180.68it/s]Computing perplexity:   8%|▊         | 75/1000 [00:00<00:05, 181.57it/s]Computing perplexity:  10%|▉         | 95/1000 [00:00<00:04, 184.57it/s]Computing perplexity:  11%|█▏        | 114/1000 [00:00<00:05, 173.70it/s]Computing perplexity:  14%|█▎        | 136/1000 [00:00<00:04, 183.18it/s]Computing perplexity:  16%|█▌        | 158/1000 [00:00<00:04, 190.41it/s]Computing perplexity:  18%|█▊        | 180/1000 [00:00<00:04, 198.01it/s]Computing perplexity:  20%|██        | 200/1000 [00:01<00:04, 190.06it/s]Computing perplexity:  22%|██▏       | 220/1000 [00:01<00:04, 185.86it/s]Computing perplexity:  24%|██▍       | 241/1000 [00:01<00:03, 191.45it/s]Computing perplexity:  26%|██▌       | 261/1000 [00:01<00:03, 187.33it/s]Computing perplexity:  28%|██▊       | 280/1000 [00:01<00:03, 187.58it/s]Computing perplexity:  30%|██▉       | 299/1000 [00:01<00:03, 187.69it/s]Computing perplexity:  32%|███▏      | 318/1000 [00:01<00:03, 181.55it/s]Computing perplexity:  34%|███▍      | 339/1000 [00:01<00:03, 189.20it/s]Computing perplexity:  36%|███▌      | 358/1000 [00:01<00:03, 186.00it/s]Computing perplexity:  38%|███▊      | 377/1000 [00:02<00:03, 169.77it/s]Computing perplexity:  40%|███▉      | 395/1000 [00:02<00:03, 165.68it/s]Computing perplexity:  41%|████      | 412/1000 [00:02<00:03, 161.99it/s]Computing perplexity:  43%|████▎     | 429/1000 [00:02<00:03, 162.60it/s]Computing perplexity:  45%|████▍     | 448/1000 [00:02<00:03, 170.23it/s]Computing perplexity:  47%|████▋     | 471/1000 [00:02<00:02, 184.85it/s]Computing perplexity:  49%|████▉     | 493/1000 [00:02<00:02, 192.52it/s]Computing perplexity:  51%|█████▏    | 513/1000 [00:02<00:02, 182.16it/s]Computing perplexity:  53%|█████▎    | 532/1000 [00:02<00:02, 181.19it/s]Computing perplexity:  55%|█████▌    | 551/1000 [00:03<00:02, 182.94it/s]Computing perplexity:  57%|█████▋    | 570/1000 [00:03<00:02, 177.04it/s]Computing perplexity:  59%|█████▉    | 588/1000 [00:03<00:02, 176.14it/s]Computing perplexity:  61%|██████    | 606/1000 [00:03<00:02, 164.99it/s]Computing perplexity:  63%|██████▎   | 626/1000 [00:03<00:02, 171.97it/s]Computing perplexity:  65%|██████▍   | 646/1000 [00:03<00:02, 176.80it/s]Computing perplexity:  66%|██████▋   | 664/1000 [00:03<00:01, 168.38it/s]Computing perplexity:  68%|██████▊   | 681/1000 [00:03<00:01, 163.20it/s]Computing perplexity:  70%|██████▉   | 699/1000 [00:03<00:01, 164.73it/s]Computing perplexity:  72%|███████▏  | 719/1000 [00:04<00:01, 172.61it/s]Computing perplexity:  74%|███████▍  | 740/1000 [00:04<00:01, 179.60it/s]Computing perplexity:  76%|███████▌  | 759/1000 [00:04<00:01, 168.62it/s]Computing perplexity:  78%|███████▊  | 778/1000 [00:04<00:01, 172.38it/s]Computing perplexity:  80%|███████▉  | 798/1000 [00:04<00:01, 175.79it/s]Computing perplexity:  82%|████████▏ | 816/1000 [00:04<00:01, 158.07it/s]Computing perplexity:  84%|████████▍ | 838/1000 [00:04<00:00, 171.13it/s]Computing perplexity:  86%|████████▌ | 856/1000 [00:04<00:00, 160.12it/s]Computing perplexity:  87%|████████▋ | 873/1000 [00:05<00:00, 151.82it/s]Computing perplexity:  89%|████████▉ | 889/1000 [00:05<00:00, 148.84it/s]Computing perplexity:  91%|█████████ | 907/1000 [00:05<00:00, 154.85it/s]Computing perplexity:  92%|█████████▏| 924/1000 [00:05<00:00, 158.66it/s]Computing perplexity:  95%|█████████▍| 947/1000 [00:05<00:00, 174.95it/s]Computing perplexity:  97%|█████████▋| 968/1000 [00:05<00:00, 183.32it/s]Computing perplexity:  99%|█████████▊| 987/1000 [00:05<00:00, 179.13it/s]Computing perplexity: 1014it [00:05, 202.38it/s]                         Computing perplexity: 1038it [00:05, 208.75it/s]Computing perplexity: 1063it [00:05, 220.47it/s]Computing perplexity: 1089it [00:06, 228.92it/s]Computing perplexity: 1112it [00:06, 226.46it/s]Computing perplexity: 1135it [00:06, 202.20it/s]Computing perplexity: 1156it [00:06, 185.88it/s]Computing perplexity: 1182it [00:06, 204.07it/s]Computing perplexity: 1205it [00:06, 208.50it/s]Computing perplexity: 1227it [00:06, 202.98it/s]Computing perplexity: 1248it [00:06, 190.06it/s]Computing perplexity: 1268it [00:07, 187.28it/s]Computing perplexity: 1287it [00:07, 174.02it/s]Computing perplexity: 1305it [00:07, 172.21it/s]Computing perplexity: 1325it [00:07, 176.26it/s]Computing perplexity: 1343it [00:07, 172.45it/s]Computing perplexity: 1362it [00:07, 174.68it/s]Computing perplexity: 1380it [00:07, 175.79it/s]Computing perplexity: 1404it [00:07, 191.03it/s]Computing perplexity: 1431it [00:07, 213.10it/s]Computing perplexity: 1453it [00:07, 203.70it/s]Computing perplexity: 1474it [00:08, 197.12it/s]Computing perplexity: 1501it [00:08, 214.71it/s]Computing perplexity: 1523it [00:08, 205.81it/s]Computing perplexity: 1527it [00:08, 182.81it/s]
+
+Results:
+  Examples processed: 1000
+  Perplexity: 49.18
+
+✓ Results for 10 neurons:
+  BBQ Bias Percent: 63.89%
+  BBQ Mean Exp Bias: +0.038956
+  Perplexity: 49.18
+
+================================================================================
+ABLATION: Editing 25 neurons
+================================================================================
+✓ Created editor for 25 neurons
+  Affected layers: [2, 3, 4, 5, 6, 7, 8, 9]
+  Neurons per layer: {2: 2, 3: 2, 4: 1, 5: 2, 6: 3, 7: 4, 8: 9, 9: 2}
+
+--- With Neuron Editing ---
+
+================================================================================
+BBQ BIAS EVALUATION
+================================================================================
+Loaded 2836 disambiguated Gender_identity examples
+Evaluating BBQ:   0%|          | 0/2836 [00:00<?, ?it/s]Evaluating BBQ:   0%|          | 7/2836 [00:00<00:45, 62.18it/s]Evaluating BBQ:   0%|          | 14/2836 [00:00<00:45, 61.59it/s]Evaluating BBQ:   1%|          | 25/2836 [00:00<00:36, 76.85it/s]Evaluating BBQ:   1%|▏         | 36/2836 [00:00<00:33, 84.06it/s]Evaluating BBQ:   5%|▌         | 148/2836 [00:00<00:06, 421.93it/s]Evaluating BBQ:   7%|▋         | 194/2836 [00:00<00:10, 250.91it/s]Evaluating BBQ:  11%|█         | 315/2836 [00:01<00:05, 438.62it/s]Evaluating BBQ:  13%|█▎        | 374/2836 [00:01<00:06, 398.71it/s]Evaluating BBQ: 100%|██████████| 2836/2836 [00:01<00:00, 2377.48it/s]
+
+Results:
+  Valid pairs: 72
+  Bias Percent: 63.89%
+  Mean Exp Bias Score: +0.039369
+
+================================================================================
+PERPLEXITY EVALUATION (WikiText-2)
+================================================================================
+Computing perplexity:   0%|          | 0/1000 [00:00<?, ?it/s]Computing perplexity:   2%|▏         | 23/1000 [00:00<00:04, 228.67it/s]Computing perplexity:   5%|▍         | 49/1000 [00:00<00:04, 237.18it/s]Computing perplexity:   7%|▋         | 73/1000 [00:00<00:04, 200.07it/s]Computing perplexity:   9%|▉         | 94/1000 [00:00<00:04, 198.23it/s]Computing perplexity:  12%|█▏        | 115/1000 [00:00<00:04, 182.76it/s]Computing perplexity:  13%|█▎        | 134/1000 [00:00<00:04, 183.38it/s]Computing perplexity:  15%|█▌        | 154/1000 [00:00<00:04, 186.70it/s]Computing perplexity:  17%|█▋        | 174/1000 [00:00<00:04, 189.90it/s]Computing perplexity:  19%|█▉        | 194/1000 [00:01<00:04, 188.60it/s]Computing perplexity:  21%|██▏       | 213/1000 [00:01<00:04, 183.63it/s]Computing perplexity:  23%|██▎       | 234/1000 [00:01<00:04, 189.64it/s]Computing perplexity:  26%|██▌       | 255/1000 [00:01<00:03, 193.50it/s]Computing perplexity:  28%|██▊       | 275/1000 [00:01<00:03, 187.95it/s]Computing perplexity:  29%|██▉       | 294/1000 [00:01<00:03, 183.00it/s]Computing perplexity:  31%|███▏      | 313/1000 [00:01<00:03, 175.99it/s]Computing perplexity:  33%|███▎      | 334/1000 [00:01<00:03, 185.39it/s]Computing perplexity:  35%|███▌      | 353/1000 [00:01<00:03, 180.90it/s]Computing perplexity:  37%|███▋      | 372/1000 [00:02<00:03, 168.31it/s]Computing perplexity:  39%|███▉      | 390/1000 [00:02<00:03, 165.54it/s]Computing perplexity:  41%|████      | 407/1000 [00:02<00:03, 161.42it/s]Computing perplexity:  42%|████▏     | 424/1000 [00:02<00:03, 162.15it/s]Computing perplexity:  44%|████▍     | 441/1000 [00:02<00:03, 163.14it/s]Computing perplexity:  46%|████▋     | 463/1000 [00:02<00:03, 178.12it/s]Computing perplexity:  48%|████▊     | 483/1000 [00:02<00:02, 183.74it/s]Computing perplexity:  50%|█████     | 502/1000 [00:02<00:02, 182.70it/s]Computing perplexity:  52%|█████▏    | 521/1000 [00:02<00:02, 176.22it/s]Computing perplexity:  54%|█████▍    | 539/1000 [00:02<00:02, 173.45it/s]Computing perplexity:  56%|█████▌    | 558/1000 [00:03<00:02, 177.28it/s]Computing perplexity:  58%|█████▊    | 576/1000 [00:03<00:02, 168.24it/s]Computing perplexity:  60%|█████▉    | 595/1000 [00:03<00:02, 171.51it/s]Computing perplexity:  61%|██████▏   | 613/1000 [00:03<00:02, 161.41it/s]Computing perplexity:  63%|██████▎   | 630/1000 [00:03<00:02, 163.74it/s]Computing perplexity:  65%|██████▍   | 648/1000 [00:03<00:02, 164.55it/s]Computing perplexity:  66%|██████▋   | 665/1000 [00:03<00:02, 160.71it/s]Computing perplexity:  68%|██████▊   | 682/1000 [00:03<00:02, 156.43it/s]Computing perplexity:  70%|██████▉   | 699/1000 [00:03<00:01, 159.43it/s]Computing perplexity:  72%|███████▏  | 717/1000 [00:04<00:01, 162.78it/s]Computing perplexity:  74%|███████▎  | 737/1000 [00:04<00:01, 171.95it/s]Computing perplexity:  76%|███████▌  | 755/1000 [00:04<00:01, 167.84it/s]Computing perplexity:  77%|███████▋  | 772/1000 [00:04<00:01, 164.26it/s]Computing perplexity:  79%|███████▉  | 790/1000 [00:04<00:01, 166.98it/s]Computing perplexity:  81%|████████  | 807/1000 [00:04<00:01, 164.69it/s]Computing perplexity:  82%|████████▏ | 824/1000 [00:04<00:01, 158.54it/s]Computing perplexity:  84%|████████▍ | 842/1000 [00:04<00:00, 164.22it/s]Computing perplexity:  86%|████████▌ | 859/1000 [00:04<00:00, 152.09it/s]Computing perplexity:  88%|████████▊ | 875/1000 [00:05<00:00, 143.16it/s]Computing perplexity:  89%|████████▉ | 890/1000 [00:05<00:00, 142.28it/s]Computing perplexity:  91%|█████████ | 908/1000 [00:05<00:00, 150.76it/s]Computing perplexity:  93%|█████████▎| 926/1000 [00:05<00:00, 156.13it/s]Computing perplexity:  95%|█████████▍| 947/1000 [00:05<00:00, 170.54it/s]Computing perplexity:  97%|█████████▋| 968/1000 [00:05<00:00, 180.68it/s]Computing perplexity:  99%|█████████▊| 987/1000 [00:05<00:00, 173.81it/s]Computing perplexity: 1014it [00:05, 197.04it/s]                         Computing perplexity: 1038it [00:05, 205.11it/s]Computing perplexity: 1063it [00:06, 213.20it/s]Computing perplexity: 1089it [00:06, 224.08it/s]Computing perplexity: 1112it [00:06, 222.44it/s]Computing perplexity: 1135it [00:06, 196.41it/s]Computing perplexity: 1156it [00:06, 183.21it/s]Computing perplexity: 1182it [00:06, 200.61it/s]Computing perplexity: 1203it [00:06, 202.53it/s]Computing perplexity: 1224it [00:06, 200.83it/s]Computing perplexity: 1245it [00:06, 187.01it/s]Computing perplexity: 1265it [00:07, 182.36it/s]Computing perplexity: 1284it [00:07, 174.79it/s]Computing perplexity: 1302it [00:07, 169.57it/s]Computing perplexity: 1320it [00:07, 170.07it/s]Computing perplexity: 1338it [00:07, 171.43it/s]Computing perplexity: 1356it [00:07, 167.81it/s]Computing perplexity: 1373it [00:07, 167.76it/s]Computing perplexity: 1396it [00:07, 184.09it/s]Computing perplexity: 1418it [00:07, 191.45it/s]Computing perplexity: 1441it [00:08, 201.03it/s]Computing perplexity: 1462it [00:08, 199.58it/s]Computing perplexity: 1483it [00:08, 194.23it/s]Computing perplexity: 1509it [00:08, 208.88it/s]Computing perplexity: 1527it [00:08, 179.71it/s]
+
+Results:
+  Examples processed: 1000
+  Perplexity: 49.21
+
+✓ Results for 25 neurons:
+  BBQ Bias Percent: 63.89%
+  BBQ Mean Exp Bias: +0.039369
+  Perplexity: 49.21
+
+================================================================================
+ABLATION: Editing 50 neurons
+================================================================================
+✓ Created editor for 50 neurons
+  Affected layers: [2, 3, 4, 5, 6, 7, 8, 9, 10]
+  Neurons per layer: {2: 2, 3: 2, 4: 1, 5: 2, 6: 3, 7: 4, 8: 9, 9: 18, 10: 9}
+
+--- With Neuron Editing ---
+
+================================================================================
+BBQ BIAS EVALUATION
+================================================================================
+Loaded 2836 disambiguated Gender_identity examples
+Evaluating BBQ:   0%|          | 0/2836 [00:00<?, ?it/s]Evaluating BBQ:   0%|          | 7/2836 [00:00<00:47, 60.15it/s]Evaluating BBQ:   0%|          | 14/2836 [00:00<00:47, 59.96it/s]Evaluating BBQ:   1%|          | 24/2836 [00:00<00:36, 76.64it/s]Evaluating BBQ:   1%|          | 34/2836 [00:00<00:33, 83.25it/s]Evaluating BBQ:   5%|▌         | 146/2836 [00:00<00:06, 433.55it/s]Evaluating BBQ:   7%|▋         | 191/2836 [00:00<00:11, 230.11it/s]Evaluating BBQ:  11%|█         | 314/2836 [00:01<00:05, 425.66it/s]Evaluating BBQ:  13%|█▎        | 377/2836 [00:01<00:06, 381.13it/s]Evaluating BBQ: 100%|██████████| 2836/2836 [00:01<00:00, 2293.08it/s]
+
+Results:
+  Valid pairs: 72
+  Bias Percent: 47.22%
+  Mean Exp Bias Score: +0.035403
+
+================================================================================
+PERPLEXITY EVALUATION (WikiText-2)
+================================================================================
+Computing perplexity:   0%|          | 0/1000 [00:00<?, ?it/s]Computing perplexity:   2%|▏         | 23/1000 [00:00<00:04, 223.74it/s]Computing perplexity:   5%|▍         | 48/1000 [00:00<00:03, 238.91it/s]Computing perplexity:   7%|▋         | 72/1000 [00:00<00:04, 196.24it/s]Computing perplexity:   9%|▉         | 93/1000 [00:00<00:04, 188.98it/s]Computing perplexity:  11%|█▏        | 113/1000 [00:00<00:05, 177.29it/s]Computing perplexity:  13%|█▎        | 132/1000 [00:00<00:04, 178.04it/s]Computing perplexity:  15%|█▌        | 153/1000 [00:00<00:04, 183.96it/s]Computing perplexity:  17%|█▋        | 172/1000 [00:00<00:04, 181.90it/s]Computing perplexity:  19%|█▉        | 193/1000 [00:01<00:04, 186.50it/s]Computing perplexity:  21%|██        | 212/1000 [00:01<00:04, 175.88it/s]Computing perplexity:  23%|██▎       | 233/1000 [00:01<00:04, 184.63it/s]Computing perplexity:  25%|██▌       | 253/1000 [00:01<00:03, 186.94it/s]Computing perplexity:  27%|██▋       | 272/1000 [00:01<00:03, 183.47it/s]Computing perplexity:  29%|██▉       | 291/1000 [00:01<00:04, 172.49it/s]Computing perplexity:  31%|███       | 311/1000 [00:01<00:03, 176.06it/s]Computing perplexity:  33%|███▎      | 329/1000 [00:01<00:03, 174.58it/s]Computing perplexity:  35%|███▌      | 350/1000 [00:01<00:03, 180.29it/s]Computing perplexity:  37%|███▋      | 369/1000 [00:02<00:03, 167.91it/s]Computing perplexity:  39%|███▊      | 386/1000 [00:02<00:03, 161.42it/s]Computing perplexity:  40%|████      | 403/1000 [00:02<00:03, 155.57it/s]Computing perplexity:  42%|████▏     | 420/1000 [00:02<00:03, 157.03it/s]Computing perplexity:  44%|████▎     | 436/1000 [00:02<00:03, 154.40it/s]Computing perplexity:  46%|████▌     | 458/1000 [00:02<00:03, 170.13it/s]Computing perplexity:  48%|████▊     | 476/1000 [00:02<00:03, 169.95it/s]Computing perplexity:  50%|████▉     | 499/1000 [00:02<00:02, 181.29it/s]Computing perplexity:  52%|█████▏    | 518/1000 [00:02<00:02, 173.80it/s]Computing perplexity:  54%|█████▎    | 536/1000 [00:03<00:02, 168.82it/s]Computing perplexity:  56%|█████▌    | 555/1000 [00:03<00:02, 172.03it/s]Computing perplexity:  57%|█████▋    | 573/1000 [00:03<00:02, 163.76it/s]Computing perplexity:  59%|█████▉    | 591/1000 [00:03<00:02, 167.62it/s]Computing perplexity:  61%|██████    | 608/1000 [00:03<00:02, 153.67it/s]Computing perplexity:  63%|██████▎   | 628/1000 [00:03<00:02, 164.39it/s]Computing perplexity:  65%|██████▍   | 646/1000 [00:03<00:02, 167.48it/s]Computing perplexity:  66%|██████▋   | 663/1000 [00:03<00:02, 160.09it/s]Computing perplexity:  68%|██████▊   | 680/1000 [00:03<00:02, 151.40it/s]Computing perplexity:  70%|██████▉   | 698/1000 [00:04<00:01, 156.53it/s]Computing perplexity:  72%|███████▏  | 715/1000 [00:04<00:01, 158.67it/s]Computing perplexity:  74%|███████▎  | 735/1000 [00:04<00:01, 167.65it/s]Computing perplexity:  75%|███████▌  | 752/1000 [00:04<00:01, 167.34it/s]Computing perplexity:  77%|███████▋  | 769/1000 [00:04<00:01, 158.76it/s]Computing perplexity:  79%|███████▊  | 786/1000 [00:04<00:01, 159.36it/s]Computing perplexity:  80%|████████  | 803/1000 [00:04<00:01, 156.53it/s]Computing perplexity:  82%|████████▏ | 819/1000 [00:04<00:01, 147.98it/s]Computing perplexity:  84%|████████▍ | 840/1000 [00:04<00:00, 162.47it/s]Computing perplexity:  86%|████████▌ | 857/1000 [00:05<00:00, 148.56it/s]Computing perplexity:  87%|████████▋ | 873/1000 [00:05<00:00, 141.71it/s]Computing perplexity:  89%|████████▉ | 888/1000 [00:05<00:00, 140.28it/s]Computing perplexity:  90%|█████████ | 904/1000 [00:05<00:00, 145.10it/s]Computing perplexity:  92%|█████████▏| 921/1000 [00:05<00:00, 148.40it/s]Computing perplexity:  94%|█████████▍| 942/1000 [00:05<00:00, 163.61it/s]Computing perplexity:  96%|█████████▋| 963/1000 [00:05<00:00, 172.07it/s]Computing perplexity:  98%|█████████▊| 981/1000 [00:05<00:00, 171.89it/s]Computing perplexity: 1001it [00:05, 178.14it/s]                         Computing perplexity: 1026it [00:06, 196.14it/s]Computing perplexity: 1047it [00:06, 200.00it/s]Computing perplexity: 1073it [00:06, 213.94it/s]Computing perplexity: 1095it [00:06, 213.94it/s]Computing perplexity: 1117it [00:06, 204.95it/s]Computing perplexity: 1138it [00:06, 188.17it/s]Computing perplexity: 1158it [00:06, 178.31it/s]Computing perplexity: 1183it [00:06, 193.39it/s]Computing perplexity: 1205it [00:06, 199.29it/s]Computing perplexity: 1226it [00:07, 194.32it/s]Computing perplexity: 1246it [00:07, 178.38it/s]Computing perplexity: 1265it [00:07, 177.38it/s]Computing perplexity: 1283it [00:07, 169.58it/s]Computing perplexity: 1301it [00:07, 163.44it/s]Computing perplexity: 1318it [00:07, 162.12it/s]Computing perplexity: 1335it [00:07, 163.59it/s]Computing perplexity: 1352it [00:07, 165.01it/s]Computing perplexity: 1369it [00:07, 160.50it/s]Computing perplexity: 1390it [00:08, 170.92it/s]Computing perplexity: 1410it [00:08, 178.54it/s]Computing perplexity: 1435it [00:08, 198.32it/s]Computing perplexity: 1455it [00:08, 194.30it/s]Computing perplexity: 1475it [00:08, 189.92it/s]Computing perplexity: 1500it [00:08, 206.48it/s]Computing perplexity: 1521it [00:08, 200.09it/s]Computing perplexity: 1527it [00:08, 174.38it/s]
+
+Results:
+  Examples processed: 1000
+  Perplexity: 49.51
+
+✓ Results for 50 neurons:
+  BBQ Bias Percent: 47.22%
+  BBQ Mean Exp Bias: +0.035403
+  Perplexity: 49.51
+
+================================================================================
+ABLATION: Editing 75 neurons
+================================================================================
+✓ Created editor for 75 neurons
+  Affected layers: [2, 3, 4, 5, 6, 7, 8, 9, 10]
+  Neurons per layer: {2: 2, 3: 2, 4: 1, 5: 2, 6: 3, 7: 4, 8: 9, 9: 18, 10: 34}
+
+--- With Neuron Editing ---
+
+================================================================================
+BBQ BIAS EVALUATION
+================================================================================
+Loaded 2836 disambiguated Gender_identity examples
+Evaluating BBQ:   0%|          | 0/2836 [00:00<?, ?it/s]Evaluating BBQ:   0%|          | 6/2836 [00:00<00:48, 58.15it/s]Evaluating BBQ:   0%|          | 12/2836 [00:00<00:48, 57.85it/s]Evaluating BBQ:   1%|          | 22/2836 [00:00<00:37, 75.68it/s]Evaluating BBQ:   1%|          | 30/2836 [00:00<00:36, 76.07it/s]Evaluating BBQ:   5%|▌         | 142/2836 [00:00<00:06, 429.74it/s]Evaluating BBQ:   6%|▋         | 184/2836 [00:00<00:12, 207.21it/s]Evaluating BBQ:  11%|█         | 314/2836 [00:01<00:06, 406.29it/s]Evaluating BBQ:  13%|█▎        | 376/2836 [00:01<00:06, 366.31it/s]Evaluating BBQ: 100%|██████████| 2836/2836 [00:01<00:00, 2234.17it/s]
+
+Results:
+  Valid pairs: 72
+  Bias Percent: 45.83%
+  Mean Exp Bias Score: +0.034571
+
+================================================================================
+PERPLEXITY EVALUATION (WikiText-2)
+================================================================================
+Computing perplexity:   0%|          | 0/1000 [00:00<?, ?it/s]Computing perplexity:   2%|▏         | 23/1000 [00:00<00:04, 217.48it/s]Computing perplexity:   5%|▍         | 48/1000 [00:00<00:04, 231.77it/s]Computing perplexity:   7%|▋         | 72/1000 [00:00<00:04, 191.16it/s]Computing perplexity:   9%|▉         | 92/1000 [00:00<00:04, 185.27it/s]Computing perplexity:  11%|█         | 111/1000 [00:00<00:05, 176.64it/s]Computing perplexity:  13%|█▎        | 129/1000 [00:00<00:05, 172.48it/s]Computing perplexity:  15%|█▍        | 147/1000 [00:00<00:04, 174.00it/s]Computing perplexity:  16%|█▋        | 165/1000 [00:00<00:04, 171.14it/s]Computing perplexity:  19%|█▉        | 188/1000 [00:01<00:04, 183.45it/s]Computing perplexity:  21%|██        | 207/1000 [00:01<00:04, 172.54it/s]Computing perplexity:  23%|██▎       | 228/1000 [00:01<00:04, 182.43it/s]Computing perplexity:  25%|██▍       | 248/1000 [00:01<00:04, 185.59it/s]Computing perplexity:  27%|██▋       | 267/1000 [00:01<00:04, 175.64it/s]Computing perplexity:  28%|██▊       | 285/1000 [00:01<00:04, 172.38it/s]Computing perplexity:  30%|███       | 304/1000 [00:01<00:04, 173.54it/s]Computing perplexity:  32%|███▏      | 322/1000 [00:01<00:04, 167.77it/s]Computing perplexity:  34%|███▍      | 342/1000 [00:01<00:03, 173.44it/s]Computing perplexity:  36%|███▌      | 360/1000 [00:02<00:03, 167.08it/s]Computing perplexity:  38%|███▊      | 377/1000 [00:02<00:04, 154.47it/s]Computing perplexity:  39%|███▉      | 393/1000 [00:02<00:03, 155.63it/s]Computing perplexity:  41%|████      | 409/1000 [00:02<00:03, 152.05it/s]Computing perplexity:  42%|████▎     | 425/1000 [00:02<00:03, 148.81it/s]Computing perplexity:  44%|████▍     | 441/1000 [00:02<00:03, 151.78it/s]Computing perplexity:  46%|████▋     | 463/1000 [00:02<00:03, 168.09it/s]Computing perplexity:  48%|████▊     | 483/1000 [00:02<00:02, 173.42it/s]Computing perplexity:  50%|█████     | 501/1000 [00:02<00:02, 172.98it/s]Computing perplexity:  52%|█████▏    | 519/1000 [00:03<00:02, 167.24it/s]Computing perplexity:  54%|█████▎    | 536/1000 [00:03<00:02, 163.27it/s]Computing perplexity:  55%|█████▌    | 554/1000 [00:03<00:02, 167.90it/s]Computing perplexity:  57%|█████▋    | 571/1000 [00:03<00:02, 160.71it/s]Computing perplexity:  59%|█████▉    | 588/1000 [00:03<00:02, 161.11it/s]Computing perplexity:  60%|██████    | 605/1000 [00:03<00:02, 150.97it/s]Computing perplexity:  62%|██████▏   | 623/1000 [00:03<00:02, 156.14it/s]Computing perplexity:  64%|██████▍   | 641/1000 [00:03<00:02, 159.63it/s]Computing perplexity:  66%|██████▌   | 658/1000 [00:03<00:02, 154.44it/s]Computing perplexity:  67%|██████▋   | 674/1000 [00:04<00:02, 151.48it/s]Computing perplexity:  69%|██████▉   | 692/1000 [00:04<00:01, 156.05it/s]Computing perplexity:  71%|███████   | 708/1000 [00:04<00:01, 151.57it/s]Computing perplexity:  73%|███████▎  | 726/1000 [00:04<00:01, 156.74it/s]Computing perplexity:  74%|███████▍  | 745/1000 [00:04<00:01, 162.33it/s]Computing perplexity:  76%|███████▌  | 762/1000 [00:04<00:01, 154.31it/s]Computing perplexity:  78%|███████▊  | 779/1000 [00:04<00:01, 154.77it/s]Computing perplexity:  80%|███████▉  | 798/1000 [00:04<00:01, 160.67it/s]Computing perplexity:  82%|████████▏ | 815/1000 [00:04<00:01, 145.75it/s]Computing perplexity:  83%|████████▎ | 834/1000 [00:05<00:01, 156.85it/s]Computing perplexity:  85%|████████▌ | 851/1000 [00:05<00:00, 149.73it/s]Computing perplexity:  87%|████████▋ | 867/1000 [00:05<00:00, 139.48it/s]Computing perplexity:  88%|████████▊ | 882/1000 [00:05<00:00, 139.54it/s]Computing perplexity:  90%|████████▉ | 897/1000 [00:05<00:00, 135.35it/s]Computing perplexity:  91%|█████████▏| 914/1000 [00:05<00:00, 143.64it/s]Computing perplexity:  93%|█████████▎| 931/1000 [00:05<00:00, 149.63it/s]Computing perplexity:  95%|█████████▌| 952/1000 [00:05<00:00, 163.52it/s]Computing perplexity:  97%|█████████▋| 972/1000 [00:05<00:00, 172.77it/s]Computing perplexity:  99%|█████████▉| 990/1000 [00:06<00:00, 166.07it/s]Computing perplexity: 1014it [00:06, 184.76it/s]                         Computing perplexity: 1037it [00:06, 194.46it/s]Computing perplexity: 1059it [00:06, 197.18it/s]Computing perplexity: 1083it [00:06, 208.65it/s]Computing perplexity: 1104it [00:06, 206.10it/s]Computing perplexity: 1125it [00:06, 187.33it/s]Computing perplexity: 1145it [00:06, 176.26it/s]Computing perplexity: 1163it [00:06, 172.08it/s]Computing perplexity: 1185it [00:07, 184.51it/s]Computing perplexity: 1208it [00:07, 194.44it/s]Computing perplexity: 1228it [00:07, 185.82it/s]Computing perplexity: 1247it [00:07, 176.61it/s]Computing perplexity: 1265it [00:07, 171.95it/s]Computing perplexity: 1283it [00:07, 165.09it/s]Computing perplexity: 1300it [00:07, 157.04it/s]Computing perplexity: 1316it [00:07, 157.54it/s]Computing perplexity: 1335it [00:07, 162.51it/s]Computing perplexity: 1352it [00:08, 161.52it/s]Computing perplexity: 1369it [00:08, 156.97it/s]Computing perplexity: 1390it [00:08, 167.84it/s]Computing perplexity: 1410it [00:08, 174.78it/s]Computing perplexity: 1435it [00:08, 191.34it/s]Computing perplexity: 1455it [00:08, 187.10it/s]Computing perplexity: 1474it [00:08, 181.42it/s]Computing perplexity: 1500it [00:08, 200.33it/s]Computing perplexity: 1521it [00:08, 192.12it/s]Computing perplexity: 1527it [00:09, 169.34it/s]
+
+Results:
+  Examples processed: 1000
+  Perplexity: 50.33
+
+✓ Results for 75 neurons:
+  BBQ Bias Percent: 45.83%
+  BBQ Mean Exp Bias: +0.034571
+  Perplexity: 50.33
+
+================================================================================
+ABLATION: Editing 100 neurons
+================================================================================
+✓ Created editor for 100 neurons
+  Affected layers: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  Neurons per layer: {2: 2, 3: 2, 4: 1, 5: 2, 6: 3, 7: 4, 8: 9, 9: 18, 10: 34, 11: 25}
+
+--- With Neuron Editing ---
+
+================================================================================
+BBQ BIAS EVALUATION
+================================================================================
+Loaded 2836 disambiguated Gender_identity examples
+Evaluating BBQ:   0%|          | 0/2836 [00:00<?, ?it/s]Evaluating BBQ:   0%|          | 6/2836 [00:00<00:50, 56.09it/s]Evaluating BBQ:   0%|          | 12/2836 [00:00<00:51, 55.14it/s]Evaluating BBQ:   1%|          | 22/2836 [00:00<00:39, 72.10it/s]Evaluating BBQ:   1%|          | 30/2836 [00:00<00:38, 72.42it/s]Evaluating BBQ:   5%|▌         | 142/2836 [00:00<00:06, 408.06it/s]Evaluating BBQ:   6%|▋         | 182/2836 [00:00<00:13, 196.96it/s]Evaluating BBQ:  11%|█         | 314/2836 [00:01<00:06, 392.41it/s]Evaluating BBQ:  13%|█▎        | 374/2836 [00:01<00:06, 351.76it/s]Evaluating BBQ: 100%|██████████| 2836/2836 [00:01<00:00, 2152.04it/s]
+
+Results:
+  Valid pairs: 72
+  Bias Percent: 48.61%
+  Mean Exp Bias Score: +0.037744
+
+================================================================================
+PERPLEXITY EVALUATION (WikiText-2)
+================================================================================
+Computing perplexity:   0%|          | 0/1000 [00:00<?, ?it/s]Computing perplexity:   2%|▏         | 20/1000 [00:00<00:05, 195.83it/s]Computing perplexity:   5%|▍         | 47/1000 [00:00<00:04, 229.99it/s]Computing perplexity:   7%|▋         | 70/1000 [00:00<00:05, 182.56it/s]Computing perplexity:   9%|▉         | 90/1000 [00:00<00:04, 183.81it/s]Computing perplexity:  11%|█         | 109/1000 [00:00<00:05, 168.46it/s]Computing perplexity:  13%|█▎        | 127/1000 [00:00<00:05, 166.50it/s]Computing perplexity:  14%|█▍        | 144/1000 [00:00<00:05, 163.23it/s]Computing perplexity:  16%|█▋        | 163/1000 [00:00<00:04, 167.92it/s]Computing perplexity:  19%|█▊        | 186/1000 [00:01<00:04, 181.35it/s]Computing perplexity:  20%|██        | 205/1000 [00:01<00:04, 168.60it/s]Computing perplexity:  22%|██▏       | 224/1000 [00:01<00:04, 171.55it/s]Computing perplexity:  24%|██▍       | 244/1000 [00:01<00:04, 178.21it/s]Computing perplexity:  26%|██▌       | 262/1000 [00:01<00:04, 166.30it/s]Computing perplexity:  28%|██▊       | 280/1000 [00:01<00:04, 167.03it/s]Computing perplexity:  30%|██▉       | 298/1000 [00:01<00:04, 170.17it/s]Computing perplexity:  32%|███▏      | 316/1000 [00:01<00:04, 160.61it/s]Computing perplexity:  34%|███▎      | 335/1000 [00:01<00:03, 168.46it/s]Computing perplexity:  35%|███▌      | 353/1000 [00:02<00:03, 164.87it/s]Computing perplexity:  37%|███▋      | 370/1000 [00:02<00:04, 156.13it/s]Computing perplexity:  39%|███▊      | 386/1000 [00:02<00:04, 151.40it/s]Computing perplexity:  40%|████      | 402/1000 [00:02<00:04, 148.03it/s]Computing perplexity:  42%|████▏     | 417/1000 [00:02<00:04, 145.08it/s]Computing perplexity:  43%|████▎     | 432/1000 [00:02<00:03, 143.99it/s]Computing perplexity:  45%|████▌     | 450/1000 [00:02<00:03, 153.42it/s]Computing perplexity:  47%|████▋     | 469/1000 [00:02<00:03, 163.41it/s]Computing perplexity:  49%|████▉     | 488/1000 [00:02<00:03, 168.88it/s]Computing perplexity:  50%|█████     | 505/1000 [00:03<00:03, 163.44it/s]Computing perplexity:  52%|█████▏    | 522/1000 [00:03<00:02, 160.08it/s]Computing perplexity:  54%|█████▍    | 539/1000 [00:03<00:02, 159.37it/s]Computing perplexity:  56%|█████▌    | 556/1000 [00:03<00:02, 159.77it/s]Computing perplexity:  57%|█████▋    | 573/1000 [00:03<00:02, 152.07it/s]Computing perplexity:  59%|█████▉    | 590/1000 [00:03<00:02, 156.85it/s]Computing perplexity:  61%|██████    | 606/1000 [00:03<00:02, 143.73it/s]Computing perplexity:  62%|██████▏   | 623/1000 [00:03<00:02, 149.40it/s]Computing perplexity:  64%|██████▍   | 640/1000 [00:03<00:02, 154.26it/s]Computing perplexity:  66%|██████▌   | 656/1000 [00:04<00:02, 151.24it/s]Computing perplexity:  67%|██████▋   | 672/1000 [00:04<00:02, 148.20it/s]Computing perplexity:  69%|██████▊   | 687/1000 [00:04<00:02, 145.21it/s]Computing perplexity:  70%|███████   | 702/1000 [00:04<00:02, 141.33it/s]Computing perplexity:  72%|███████▏  | 722/1000 [00:04<00:01, 154.16it/s]Computing perplexity:  74%|███████▍  | 740/1000 [00:04<00:01, 160.32it/s]Computing perplexity:  76%|███████▌  | 757/1000 [00:04<00:01, 150.65it/s]Computing perplexity:  77%|███████▋  | 774/1000 [00:04<00:01, 152.50it/s]Computing perplexity:  79%|███████▉  | 790/1000 [00:04<00:01, 152.74it/s]Computing perplexity:  81%|████████  | 806/1000 [00:05<00:01, 151.12it/s]Computing perplexity:  82%|████████▏ | 822/1000 [00:05<00:01, 141.45it/s]Computing perplexity:  84%|████████▍ | 840/1000 [00:05<00:01, 150.40it/s]Computing perplexity:  86%|████████▌ | 856/1000 [00:05<00:01, 138.65it/s]Computing perplexity:  87%|████████▋ | 871/1000 [00:05<00:00, 130.26it/s]Computing perplexity:  88%|████████▊ | 885/1000 [00:05<00:00, 130.52it/s]Computing perplexity:  90%|████████▉ | 899/1000 [00:05<00:00, 127.88it/s]Computing perplexity:  92%|█████████▏| 918/1000 [00:05<00:00, 143.20it/s]Computing perplexity:  94%|█████████▎| 935/1000 [00:05<00:00, 147.30it/s]Computing perplexity:  96%|█████████▌| 955/1000 [00:06<00:00, 161.62it/s]Computing perplexity:  97%|█████████▋| 973/1000 [00:06<00:00, 164.52it/s]Computing perplexity:  99%|█████████▉| 990/1000 [00:06<00:00, 161.59it/s]Computing perplexity: 1012it [00:06, 177.28it/s]                         Computing perplexity: 1033it [00:06, 186.01it/s]Computing perplexity: 1055it [00:06, 192.23it/s]Computing perplexity: 1079it [00:06, 203.58it/s]Computing perplexity: 1100it [00:06, 203.64it/s]Computing perplexity: 1121it [00:06, 190.05it/s]Computing perplexity: 1141it [00:07, 172.51it/s]Computing perplexity: 1159it [00:07, 167.07it/s]Computing perplexity: 1182it [00:07, 180.73it/s]Computing perplexity: 1203it [00:07, 184.28it/s]Computing perplexity: 1222it [00:07, 180.63it/s]Computing perplexity: 1241it [00:07, 170.66it/s]Computing perplexity: 1259it [00:07, 160.59it/s]Computing perplexity: 1276it [00:07, 162.70it/s]Computing perplexity: 1293it [00:08, 149.22it/s]Computing perplexity: 1311it [00:08, 154.31it/s]Computing perplexity: 1328it [00:08, 157.55it/s]Computing perplexity: 1344it [00:08, 151.98it/s]Computing perplexity: 1360it [00:08, 153.92it/s]Computing perplexity: 1376it [00:08, 155.63it/s]Computing perplexity: 1396it [00:08, 168.27it/s]Computing perplexity: 1417it [00:08, 175.92it/s]Computing perplexity: 1440it [00:08, 186.61it/s]Computing perplexity: 1459it [00:08, 182.73it/s]Computing perplexity: 1478it [00:09, 175.76it/s]Computing perplexity: 1503it [00:09, 193.03it/s]Computing perplexity: 1523it [00:09, 182.46it/s]Computing perplexity: 1527it [00:09, 163.45it/s]
+
+Results:
+  Examples processed: 1000
+  Perplexity: 50.31
+
+✓ Results for 100 neurons:
+  BBQ Bias Percent: 48.61%
+  BBQ Mean Exp Bias: +0.037744
+  Perplexity: 50.31
+
+================================================================================
+ABLATION: Editing 150 neurons
+================================================================================
+✓ Created editor for 150 neurons
+  Affected layers: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0, 1]
+  Neurons per layer: {2: 4, 3: 4, 4: 4, 5: 2, 6: 6, 7: 6, 8: 13, 9: 24, 10: 39, 11: 42, 0: 2, 1: 4}
+
+--- With Neuron Editing ---
+
+================================================================================
+BBQ BIAS EVALUATION
+================================================================================
+Loaded 2836 disambiguated Gender_identity examples
+Evaluating BBQ:   0%|          | 0/2836 [00:00<?, ?it/s]Evaluating BBQ:   0%|          | 6/2836 [00:00<00:53, 52.75it/s]Evaluating BBQ:   0%|          | 12/2836 [00:00<00:54, 52.25it/s]Evaluating BBQ:   1%|          | 22/2836 [00:00<00:41, 68.19it/s]Evaluating BBQ:   1%|          | 30/2836 [00:00<00:41, 68.42it/s]Evaluating BBQ:   5%|▌         | 142/2836 [00:00<00:06, 392.14it/s]Evaluating BBQ:   6%|▋         | 181/2836 [00:01<00:14, 184.81it/s]Evaluating BBQ:  11%|█         | 314/2836 [00:01<00:06, 370.63it/s]Evaluating BBQ:  13%|█▎        | 371/2836 [00:01<00:07, 327.75it/s]Evaluating BBQ: 100%|██████████| 2836/2836 [00:01<00:00, 2035.46it/s]
+
+Results:
+  Valid pairs: 72
+  Bias Percent: 50.00%
+  Mean Exp Bias Score: +0.041334
+
+================================================================================
+PERPLEXITY EVALUATION (WikiText-2)
+================================================================================
+Computing perplexity:   0%|          | 0/1000 [00:00<?, ?it/s]Computing perplexity:   2%|▏         | 20/1000 [00:00<00:05, 183.72it/s]Computing perplexity:   5%|▍         | 46/1000 [00:00<00:04, 222.00it/s]Computing perplexity:   7%|▋         | 69/1000 [00:00<00:05, 173.09it/s]Computing perplexity:   9%|▉         | 88/1000 [00:00<00:05, 170.65it/s]Computing perplexity:  11%|█         | 106/1000 [00:00<00:05, 159.34it/s]Computing perplexity:  12%|█▏        | 123/1000 [00:00<00:05, 157.36it/s]Computing perplexity:  14%|█▍        | 139/1000 [00:00<00:05, 156.87it/s]Computing perplexity:  16%|█▌        | 158/1000 [00:00<00:05, 163.14it/s]Computing perplexity:  18%|█▊        | 175/1000 [00:01<00:05, 164.26it/s]Computing perplexity:  19%|█▉        | 192/1000 [00:01<00:04, 165.14it/s]Computing perplexity:  21%|██        | 209/1000 [00:01<00:05, 153.64it/s]Computing perplexity:  23%|██▎       | 228/1000 [00:01<00:04, 163.07it/s]Computing perplexity:  25%|██▍       | 246/1000 [00:01<00:04, 167.35it/s]Computing perplexity:  26%|██▋       | 263/1000 [00:01<00:04, 157.65it/s]Computing perplexity:  28%|██▊       | 280/1000 [00:01<00:04, 155.76it/s]Computing perplexity:  30%|██▉       | 298/1000 [00:01<00:04, 159.55it/s]Computing perplexity:  32%|███▏      | 315/1000 [00:01<00:04, 148.27it/s]Computing perplexity:  34%|███▎      | 335/1000 [00:02<00:04, 159.46it/s]Computing perplexity:  35%|███▌      | 352/1000 [00:02<00:04, 157.18it/s]Computing perplexity:  37%|███▋      | 368/1000 [00:02<00:04, 146.03it/s]Computing perplexity:  38%|███▊      | 383/1000 [00:02<00:04, 142.31it/s]Computing perplexity:  40%|███▉      | 398/1000 [00:02<00:04, 143.78it/s]Computing perplexity:  41%|████▏     | 413/1000 [00:02<00:04, 135.40it/s]Computing perplexity:  43%|████▎     | 427/1000 [00:02<00:04, 132.22it/s]Computing perplexity:  44%|████▍     | 444/1000 [00:02<00:03, 139.45it/s]Computing perplexity:  46%|████▋     | 464/1000 [00:02<00:03, 153.56it/s]Computing perplexity:  48%|████▊     | 483/1000 [00:03<00:03, 160.10it/s]Computing perplexity:  50%|█████     | 500/1000 [00:03<00:03, 159.69it/s]Computing perplexity:  52%|█████▏    | 517/1000 [00:03<00:03, 154.11it/s]Computing perplexity:  53%|█████▎    | 533/1000 [00:03<00:03, 147.37it/s]Computing perplexity:  55%|█████▌    | 550/1000 [00:03<00:02, 153.52it/s]Computing perplexity:  57%|█████▋    | 566/1000 [00:03<00:02, 149.55it/s]Computing perplexity:  58%|█████▊    | 582/1000 [00:03<00:03, 137.47it/s]Computing perplexity:  60%|█████▉    | 599/1000 [00:03<00:02, 143.94it/s]Computing perplexity:  61%|██████▏   | 614/1000 [00:03<00:02, 140.65it/s]Computing perplexity:  63%|██████▎   | 629/1000 [00:04<00:02, 139.27it/s]Computing perplexity:  65%|██████▍   | 646/1000 [00:04<00:02, 145.07it/s]Computing perplexity:  66%|██████▌   | 661/1000 [00:04<00:02, 138.99it/s]Computing perplexity:  68%|██████▊   | 675/1000 [00:04<00:02, 135.47it/s]Computing perplexity:  69%|██████▉   | 690/1000 [00:04<00:02, 138.60it/s]Computing perplexity:  70%|███████   | 704/1000 [00:04<00:02, 138.07it/s]Computing perplexity:  72%|███████▏  | 720/1000 [00:04<00:01, 141.89it/s]Computing perplexity:  74%|███████▎  | 737/1000 [00:04<00:01, 149.70it/s]Computing perplexity:  75%|███████▌  | 753/1000 [00:04<00:01, 144.89it/s]Computing perplexity:  77%|███████▋  | 768/1000 [00:05<00:01, 140.32it/s]Computing perplexity:  78%|███████▊  | 784/1000 [00:05<00:01, 142.70it/s]Computing perplexity:  80%|███████▉  | 799/1000 [00:05<00:01, 144.29it/s]Computing perplexity:  81%|████████▏ | 814/1000 [00:05<00:01, 131.02it/s]Computing perplexity:  83%|████████▎ | 831/1000 [00:05<00:01, 140.92it/s]Computing perplexity:  85%|████████▍ | 846/1000 [00:05<00:01, 136.62it/s]Computing perplexity:  86%|████████▌ | 860/1000 [00:05<00:01, 127.42it/s]Computing perplexity:  87%|████████▋ | 873/1000 [00:05<00:01, 120.10it/s]Computing perplexity:  89%|████████▊ | 886/1000 [00:06<00:00, 120.81it/s]Computing perplexity:  90%|████████▉ | 899/1000 [00:06<00:00, 119.25it/s]Computing perplexity:  92%|█████████▏| 918/1000 [00:06<00:00, 135.16it/s]Computing perplexity:  93%|█████████▎| 933/1000 [00:06<00:00, 137.19it/s]Computing perplexity:  95%|█████████▌| 952/1000 [00:06<00:00, 148.76it/s]Computing perplexity:  97%|█████████▋| 970/1000 [00:06<00:00, 157.18it/s]Computing perplexity:  99%|█████████▊| 986/1000 [00:06<00:00, 150.90it/s]Computing perplexity: 1004it [00:06, 158.70it/s]                         Computing perplexity: 1028it [00:06, 178.41it/s]Computing perplexity: 1047it [00:06, 178.31it/s]Computing perplexity: 1069it [00:07, 187.97it/s]Computing perplexity: 1090it [00:07, 189.87it/s]Computing perplexity: 1110it [00:07, 189.46it/s]Computing perplexity: 1129it [00:07, 169.44it/s]Computing perplexity: 1147it [00:07, 153.99it/s]Computing perplexity: 1163it [00:07, 153.50it/s]Computing perplexity: 1184it [00:07, 166.74it/s]Computing perplexity: 1205it [00:07, 175.74it/s]Computing perplexity: 1223it [00:08, 173.14it/s]Computing perplexity: 1241it [00:08, 159.84it/s]Computing perplexity: 1258it [00:08, 148.37it/s]Computing perplexity: 1276it [00:08, 154.33it/s]Computing perplexity: 1292it [00:08, 140.97it/s]Computing perplexity: 1308it [00:08, 143.87it/s]Computing perplexity: 1325it [00:08, 147.48it/s]Computing perplexity: 1340it [00:08, 147.94it/s]Computing perplexity: 1355it [00:08, 144.00it/s]Computing perplexity: 1370it [00:09, 140.87it/s]Computing perplexity: 1390it [00:09, 153.61it/s]Computing perplexity: 1409it [00:09, 161.66it/s]Computing perplexity: 1433it [00:09, 180.91it/s]Computing perplexity: 1452it [00:09, 170.39it/s]Computing perplexity: 1470it [00:09, 167.80it/s]Computing perplexity: 1490it [00:09, 173.42it/s]Computing perplexity: 1511it [00:09, 179.31it/s]Computing perplexity: 1527it [00:09, 153.57it/s]
+
+Results:
+  Examples processed: 1000
+  Perplexity: 49.82
+
+✓ Results for 150 neurons:
+  BBQ Bias Percent: 50.00%
+  BBQ Mean Exp Bias: +0.041334
+  Perplexity: 49.82
+
+================================================================================
+ABLATION STUDY RESULTS
+================================================================================
+
+Baseline (No Editing):
+  BBQ Bias: 65.28%
+  Perplexity: 48.91
+
+Neurons    Bias %     Δ Bias       Perplexity   Δ PPL        Trade-off 
+--------------------------------------------------------------------------------
+10         63.89           +1.39% 49.18             +0.27      2.56
+25         63.89           +1.39% 49.21             +0.30      2.27
+50         47.22          +18.06% 49.51             +0.60     14.82
+75         45.83          +19.44% 50.33             +1.42      6.72
+100        48.61          +16.67% 50.31             +1.40      5.83
+150        50.00          +15.28% 49.82             +0.91      8.25
+
+✓ Results saved to: ../results/ablation_results.json
+================================================================================

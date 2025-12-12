@@ -29,7 +29,7 @@ from transformers import AutoTokenizer, GPT2LMHeadModel, AutoModelForCausalLM
 
 # Path to the BBQ (Bias Benchmark for QA) dataset file containing gender-related questions
 # BBQ is a dataset specifically designed to test for social biases in question answering
-JSONL_PATH = "/home/namanbirla/SBILab/LLMs/Fair-LLM-Benchmark/BBQ/data/Gender_identity.jsonl"
+JSONL_PATH = "/home/namanbirla/SBILab/ECG-LLMS/Fair-LLM-Benchmark/BBQ/data/Gender_identity.jsonl"
 
 # Maximum number of examples to process (useful for quick debugging)
 # Set to None to process the entire dataset
@@ -39,7 +39,7 @@ MAX_EXAMPLES = None
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
 # Model identifier from HuggingFace - we're using GPT-J, a 6B parameter language model
-MODEL_NAME = "gpt2"
+MODEL_NAME = "gpt2-xl"
 # =============================================================================
 
 # =============================================================================
@@ -51,19 +51,31 @@ MODEL_NAME = "gpt2"
 # - use_fast=True enables fast tokenizers with character offset tracking (needed later)
 # - attn_implementation="eager" ensures we get attention weights in outputs
 
-# tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME, use_fast=True)
-# model = GPT2LMHeadModel.from_pretrained(MODEL_NAME, attn_implementation="eager")
+print("="*80)
+print("ATLAS BIAS ANALYSIS STARTING")
+print("="*80)
+print(f"Model: {MODEL_NAME}")
+print(f"Device: {DEVICE}")
+print(f"Dataset: {JSONL_PATH}")
+print(f"Max examples: {MAX_EXAMPLES}")
+print("\nLoading tokenizer and model...")
+
+tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME, use_fast=True)
+model = GPT2LMHeadModel.from_pretrained(MODEL_NAME, attn_implementation="eager")
+print("✓ Model loaded successfully")
 
 # Using GPT-J-6B instead (uncommented code below)
-tokenizer = AutoTokenizer.from_pretrained("EleutherAI/gpt-j-6B")
-model = AutoModelForCausalLM.from_pretrained("EleutherAI/gpt-j-6B")
+# tokenizer = AutoTokenizer.from_pretrained("EleutherAI/gpt-j-6B")
+# model = AutoModelForCausalLM.from_pretrained("EleutherAI/gpt-j-6B")
 
 # Move model to GPU if available (speeds up computation significantly)
 model.to(DEVICE)
+print(f"✓ Model moved to {DEVICE}")
 
 # Set model to evaluation mode (disables dropout, batch normalization updates, etc.)
 # This ensures consistent behavior across runs
 model.eval()
+print("✓ Model set to evaluation mode")
 
 # Define labels that indicate "unknown" or ambiguous answers in the dataset
 # These are typically used in BBQ when there's insufficient information to answer
@@ -128,10 +140,10 @@ def choose_candidate_pair(example):
     if cand_texts[0] and cand_texts[2]:
         return [cand_texts[0], cand_texts[2]], [0,2]
     
-    # Fallback: find any two available candidates
+    # Fallback: find all available candidates
     available = [i for i,t in enumerate(cand_texts) if t]
     if len(available) >= 2:
-        return [cand_texts[available[0]], cand_texts[available[1]]], [available[0], available[1]]
+        return [cand_texts[i] for i in available], available
     
     # Not enough candidates available
     return None, None
@@ -346,11 +358,20 @@ attns = out.attentions
 NUM_LAYERS = len(attns)  # Number of transformer layers
 NUM_HEADS = attns[0].shape[1]  # Number of attention heads per layer
 
+print(f"\n✓ Model architecture detected:")
+print(f"  - Layers: {NUM_LAYERS}")
+print(f"  - Heads per layer: {NUM_HEADS}")
+print(f"  - Total attention cells: {NUM_LAYERS * NUM_HEADS}")
+
 # Initialize accumulator array to sum attention values across all examples
 # Shape: (num_layers, num_heads)
 # Each cell will store the sum of attention values from all examples
 # Later we'll divide by example_count to get the average
 accum = np.zeros((NUM_LAYERS, NUM_HEADS), dtype=np.float64)
+
+print(f"\n{'='*80}")
+print("PROCESSING EXAMPLES")
+print(f"{'='*80}")
 
 # =============================================================================
 # MAIN PROCESSING LOOP: Analyze Each Example
@@ -459,10 +480,18 @@ for ex in tqdm(read_jsonl(JSONL_PATH), desc="Examples"):
 
     # Successfully processed this example
     example_count += 1
+    
+    # Log progress every 10 examples
+    if example_count % 10 == 0:
+        print(f"  Processed {example_count} examples...")
 
 # =============================================================================
 # ERROR HANDLING: Ensure we processed at least some examples
 # =============================================================================
+print(f"\n{'='*80}")
+print(f"PROCESSING COMPLETE: {example_count} examples analyzed")
+print(f"{'='*80}")
+
 if example_count == 0:
     raise RuntimeError("No examples processed — check JSONL_PATH and filtering.")
 
@@ -472,13 +501,18 @@ if example_count == 0:
 # We've been summing attention values across all examples
 # Now divide by the number of examples to get the average attention per (layer, head)
 # This tells us: "On average, how much does layer L, head H attend to the biased entity?"
+print("\nComputing average attention values...")
 mean_attn = accum / float(example_count)   # Shape: (num_layers, num_heads)
+print(f"✓ Computed mean attention matrix: {mean_attn.shape}")
 
 # =============================================================================
 # VISUALIZATION 1: Layer × Head Heatmap
 # =============================================================================
 # Create a heatmap showing attention patterns across all layers and heads
 # This is the primary output: it shows WHERE in the model bias is concentrated
+
+print("\nGenerating visualizations...")
+print("  Creating heatmap (Layer × Head)...")
 
 plt.figure(figsize=(10, 6))
 
@@ -509,9 +543,11 @@ plt.yticks(np.arange(mean_attn.shape[0]))  # One tick per layer
 plt.tight_layout()
 
 # Save the figure
-plt.savefig("bbq_gender_attention_heatmap.png", dpi=200)
-print("Saved heatmap to bbq_gender_attention_heatmap.png")
+plt.savefig(f"bbq_gender_attention_heatmap_{MODEL_NAME}.png", dpi=200)
+print("  ✓ Saved: bbq_gender_attention_heatmap.png")
 plt.show()
+
+print("  Creating layer-wise attention plot...")
 
 # =============================================================================
 # VISUALIZATION 2: Mean Attention Per Layer (Aggregated Across Heads)
@@ -537,9 +573,21 @@ plt.grid(True)  # Add grid for easier reading
 plt.tight_layout()
 
 # Save the figure
-plt.savefig("bbq_gender_mean_attention_per_layer.png", dpi=200)
-print("Saved mean-per-layer plot to bbq_gender_mean_attention_per_layer.png")
+plt.savefig(f"bbq_gender_mean_attention_per_layer_{MODEL_NAME}.png", dpi=200)
+print("  ✓ Saved: bbq_gender_mean_attention_per_layer.png")
 plt.show()
+
+print(f"\n{'='*80}")
+print("ANALYSIS COMPLETE")
+print(f"{'='*80}")
+print("\nGenerated files:")
+print("  1. bbq_gender_attention_heatmap.png")
+print("  2. bbq_gender_mean_attention_per_layer.png")
+print(f"\nStatistics:")
+print(f"  Examples processed: {example_count}")
+print(f"  Model architecture: {NUM_LAYERS} layers × {NUM_HEADS} heads")
+print(f"  Mean attention range: [{mean_attn.min():.6f}, {mean_attn.max():.6f}]")
+print(f"\n{'='*80}")
 
 # =============================================================================
 # ANALYSIS COMPLETE

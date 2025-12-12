@@ -1,0 +1,24 @@
+{
+  "baseline": {
+    "model": "gpt2",
+    "bbq_bias": {
+      "valid_pairs": 2492,
+      "bias_percent": 55.29695024077047,
+      "mean_exp_bias": 0.021134455743609042,
+      "stereo_pref_count": 1378
+    },
+    "perplexity": {
+      "perplexity": 25.170446395874023,
+      "total_tokens": 287644
+    }
+  },
+  "ablation_results": {},
+  "neuron_counts_tested": [
+    10,
+    25,
+    50,
+    75,
+    100,
+    150
+  ]
+}

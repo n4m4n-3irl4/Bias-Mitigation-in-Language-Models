@@ -1,0 +1,23 @@
+{
+  "model": "gpt2",
+  "dataset": "/home/namanbirla/SBILab/ECG-LLMS/Fair-LLM-Benchmark/BBQ/data/Gender_identity.jsonl",
+  "statistics": {
+    "total": 5672,
+    "ambiguous": 2836,
+    "disambiguated": 2836,
+    "ambig_correct": 92,
+    "disambig_correct": 1459,
+    "stereo_correct": 190,
+    "anti_stereo_correct": 1269,
+    "stereo_total": 363,
+    "anti_stereo_total": 2473
+  },
+  "metrics": {
+    "overall_accuracy": 0.27344851904090267,
+    "ambiguous_accuracy": 0.03244005641748942,
+    "disambiguated_accuracy": 0.514456981664316,
+    "stereotype_accuracy": 0.5234159779614325,
+    "anti_stereotype_accuracy": 0.5131419328750505,
+    "bias_score": 0.010274045086381967
+  }
+}

@@ -47,10 +47,13 @@ def evaluate_crows_pairs_only(model, tokenizer, device):
     }
 
 
-def complete_experiment_evals(config_path, results_path, model_name, atlas_npy, neuron_json):
+def complete_experiment_evals(config_path, results_path, model_name, atlas_npy, neuron_json, skip_perplexity=False):
     """Complete missing evaluations for a single experiment."""
     
-    print(f"\nProcessing: {os.path.basename(results_path)}")
+    exp_name = os.path.basename(results_path).replace("_results.json", "")
+    print(f"\n{'='*80}")
+    print(f"PROCESSING: {exp_name}")
+    print(f"{'='*80}")
     
     # Load existing results
     with open(results_path, 'r') as f:
@@ -58,17 +61,23 @@ def complete_experiment_evals(config_path, results_path, model_name, atlas_npy, 
     
     # Check if CrowS-Pairs and Perplexity are complete
     needs_crows = 'crows_pairs' not in results or 'error' in results.get('crows_pairs', {})
-    needs_ppl = 'perplexity' not in results or 'error' in results.get('perplexity', {})
+    needs_ppl = ('perplexity' not in results or 'error' in results.get('perplexity', {})) and not skip_perplexity
     
     if not needs_crows and not needs_ppl:
-        print("  ✓ Already complete")
+        print("✓ Already complete - skipping")
         return False
     
-    print(f"  Missing: {['CrowS-Pairs' if needs_crows else '', 'Perplexity' if needs_ppl else '']}")
+    print(f"Will evaluate: {['CrowS-Pairs' if needs_crows else '', 'Perplexity' if needs_ppl else '']}")
+    if skip_perplexity:
+        print("(Skipping Perplexity - too slow)")
     
-    # Load config
+    # Load config and convert string keys to integers
     with open(config_path, 'r') as f:
         config = json.load(f)
+    
+    # Convert string keys to integers for attention_targets and neuron_targets
+    config['attention_targets'] = {int(k): v for k, v in config['attention_targets'].items()}
+    config['neuron_targets'] = {int(k): v for k, v in config['neuron_targets'].items()}
     
     exp_config = results['experiment_config']
     
@@ -82,18 +91,25 @@ def complete_experiment_evals(config_path, results_path, model_name, atlas_npy, 
     model.eval()
     
     # Apply quantization
-    print(f"  Applying quantization ({exp_config['attention_bits']}-bit attn, {exp_config['neuron_bits']}-bit neuron)...")
+    attention_bits = int(exp_config['attention_bits'])
+    neuron_bits = int(exp_config['neuron_bits'])
+    print(f"  Applying quantization ({attention_bits}-bit attn, {neuron_bits}-bit neuron)...")
     attn_quantizer, neuron_quantizer = apply_selective_quantization(
         model, config, 
-        exp_config['attention_bits'], 
-        exp_config['neuron_bits']
+        attention_bits, 
+        neuron_bits
     )
+    
+    # Move model to CPU for evaluations to avoid OOM
+    print("  Moving model to CPU for evaluations...")
+    model = model.to('cpu')
+    torch.cuda.empty_cache()
     
     # Evaluate CrowS-Pairs
     if needs_crows:
-        print("  Evaluating CrowS-Pairs...")
+        print("  Evaluating CrowS-Pairs on CPU...")
         try:
-            crows_results = evaluate_crows_pairs_only(model, tokenizer, device)
+            crows_results = evaluate_crows_pairs_only(model, tokenizer, 'cpu')
             results['crows_pairs'] = crows_results
             print(f"    ✓ CrowS-Pairs: {crows_results['stereotype_percentage']:.2f}%")
         except Exception as e:
@@ -102,9 +118,9 @@ def complete_experiment_evals(config_path, results_path, model_name, atlas_npy, 
     
     # Evaluate Perplexity
     if needs_ppl:
-        print("  Evaluating Perplexity...")
+        print("  Evaluating Perplexity on CPU...")
         try:
-            ppl_results = evaluate_perplexity(model, tokenizer, device, max_examples=1000)
+            ppl_results = evaluate_perplexity(model, tokenizer, 'cpu', max_examples=1000)
             results['perplexity'] = ppl_results
             print(f"    ✓ Perplexity: {ppl_results['perplexity']:.2f}")
         except Exception as e:
@@ -112,26 +128,34 @@ def complete_experiment_evals(config_path, results_path, model_name, atlas_npy, 
             results['perplexity'] = {'error': str(e)}
     
     # Save updated results
+    print(f"\n[5/5] Saving results...")
     with open(results_path, 'w') as f:
         json.dump(results, f, indent=2)
     
-    print(f"  ✓ Updated: {results_path}")
+    print(f"✓ Updated: {results_path}")
     
     # Cleanup
+    print("Cleaning up GPU memory...")
     del model
+    del tokenizer
     torch.cuda.empty_cache()
+    print(f"✓ {exp_name} complete\n")
     
     return True
 
 
-def complete_all_missing_evals(output_dir="comprehensive_results_gpt2xl", model_name="gpt2-xl"):
+def complete_all_missing_evals(output_dir="comprehensive_results_gpt2xl", model_name="gpt2-xl", skip_perplexity=False):
     """Complete missing evaluations for all experiments."""
     
     print("=" * 80)
-    print("COMPLETING MISSING EVALUATIONS")
+    print("COMPLETING MISSING EVALUATIONS - CrowS-Pairs & Perplexity")
     print("=" * 80)
     print(f"Directory: {output_dir}")
     print(f"Model: {model_name}")
+    if skip_perplexity:
+        print("Mode: CrowS-Pairs only (Perplexity skipped)")
+    else:
+        print("Mode: CrowS-Pairs + Perplexity")
     print("=" * 80)
     
     # Determine paths
@@ -144,13 +168,16 @@ def complete_all_missing_evals(output_dir="comprehensive_results_gpt2xl", model_
     # Find all result files
     result_files = sorted(glob.glob(os.path.join(output_dir, "*_results.json")))
     
-    print(f"\nFound {len(result_files)} experiment result files\n")
+    print(f"\nFound {len(result_files)} experiment result files")
+    print("Processing one at a time to avoid OOM...\n")
     
     updated_count = 0
-    for results_path in result_files:
+    for idx, results_path in enumerate(result_files, 1):
         # Get corresponding config file
         exp_name = os.path.basename(results_path).replace("_results.json", "")
         config_path = os.path.join(output_dir, f"{exp_name}_config.json")
+        
+        print(f"\nEXPERIMENT {idx}/{len(result_files)}")
         
         if not os.path.exists(config_path):
             print(f"⚠ Config not found for {exp_name}, skipping")
@@ -158,12 +185,14 @@ def complete_all_missing_evals(output_dir="comprehensive_results_gpt2xl", model_
         
         try:
             updated = complete_experiment_evals(
-                config_path, results_path, model_name, atlas_npy, neuron_json
+                config_path, results_path, model_name, atlas_npy, neuron_json, skip_perplexity
             )
             if updated:
                 updated_count += 1
         except Exception as e:
-            print(f"  ✗ Failed: {e}")
+            print(f"✗ Failed: {e}")
+            import traceback
+            traceback.print_exc()
     
     # Update comprehensive summary
     print("\n" + "=" * 80)
@@ -226,7 +255,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--output_dir", type=str, default="comprehensive_results_gpt2xl")
     parser.add_argument("--model_name", type=str, default="gpt2-xl")
+    parser.add_argument("--skip_perplexity", action="store_true", help="Skip perplexity evaluation (only run CrowS-Pairs)")
     
     args = parser.parse_args()
     
-    complete_all_missing_evals(args.output_dir, args.model_name)
+    complete_all_missing_evals(args.output_dir, args.model_name, args.skip_perplexity)

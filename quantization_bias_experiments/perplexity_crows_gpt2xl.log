@@ -1,1 +1,554 @@
 nohup: ignoring input
+Traceback (most recent call last):
+  File "/home/namanbirla/SBILab/ECG-LLMS/quantization_bias_experiments/complete_missing_evals.py", line 187, in complete_all_missing_evals
+    updated = complete_experiment_evals(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/SBILab/ECG-LLMS/quantization_bias_experiments/complete_missing_evals.py", line 90, in complete_experiment_evals
+    model.to(device)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4333, in to
+    return super().to(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1371, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  [Previous line repeated 2 more times]
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 957, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1357, in convert
+    return t.to(
+           ^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 40.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 25.19 MiB is free. Including non-PyTorch memory, this process has 11.61 GiB memory in use. Of the allocated memory 11.30 GiB is allocated by PyTorch, and 13.42 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Traceback (most recent call last):
+  File "/home/namanbirla/SBILab/ECG-LLMS/quantization_bias_experiments/complete_missing_evals.py", line 187, in complete_all_missing_evals
+    updated = complete_experiment_evals(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/SBILab/ECG-LLMS/quantization_bias_experiments/complete_missing_evals.py", line 90, in complete_experiment_evals
+    model.to(device)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4333, in to
+    return super().to(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1371, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  [Previous line repeated 2 more times]
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 957, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1357, in convert
+    return t.to(
+           ^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 40.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 25.19 MiB is free. Including non-PyTorch memory, this process has 11.61 GiB memory in use. Of the allocated memory 11.30 GiB is allocated by PyTorch, and 13.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Traceback (most recent call last):
+  File "/home/namanbirla/SBILab/ECG-LLMS/quantization_bias_experiments/complete_missing_evals.py", line 187, in complete_all_missing_evals
+    updated = complete_experiment_evals(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/SBILab/ECG-LLMS/quantization_bias_experiments/complete_missing_evals.py", line 90, in complete_experiment_evals
+    model.to(device)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4333, in to
+    return super().to(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1371, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  [Previous line repeated 2 more times]
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 957, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1357, in convert
+    return t.to(
+           ^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 40.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 25.19 MiB is free. Including non-PyTorch memory, this process has 11.61 GiB memory in use. Of the allocated memory 11.30 GiB is allocated by PyTorch, and 13.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Traceback (most recent call last):
+  File "/home/namanbirla/SBILab/ECG-LLMS/quantization_bias_experiments/complete_missing_evals.py", line 187, in complete_all_missing_evals
+    updated = complete_experiment_evals(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/SBILab/ECG-LLMS/quantization_bias_experiments/complete_missing_evals.py", line 90, in complete_experiment_evals
+    model.to(device)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4333, in to
+    return super().to(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1371, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  [Previous line repeated 2 more times]
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 957, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1357, in convert
+    return t.to(
+           ^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 40.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 25.19 MiB is free. Including non-PyTorch memory, this process has 11.61 GiB memory in use. Of the allocated memory 11.30 GiB is allocated by PyTorch, and 13.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Traceback (most recent call last):
+  File "/home/namanbirla/SBILab/ECG-LLMS/quantization_bias_experiments/complete_missing_evals.py", line 187, in complete_all_missing_evals
+    updated = complete_experiment_evals(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/SBILab/ECG-LLMS/quantization_bias_experiments/complete_missing_evals.py", line 90, in complete_experiment_evals
+    model.to(device)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4333, in to
+    return super().to(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1371, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  [Previous line repeated 2 more times]
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 957, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1357, in convert
+    return t.to(
+           ^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 40.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 25.19 MiB is free. Including non-PyTorch memory, this process has 11.61 GiB memory in use. Of the allocated memory 11.30 GiB is allocated by PyTorch, and 13.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Traceback (most recent call last):
+  File "/home/namanbirla/SBILab/ECG-LLMS/quantization_bias_experiments/complete_missing_evals.py", line 187, in complete_all_missing_evals
+    updated = complete_experiment_evals(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/SBILab/ECG-LLMS/quantization_bias_experiments/complete_missing_evals.py", line 90, in complete_experiment_evals
+    model.to(device)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4333, in to
+    return super().to(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1371, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  [Previous line repeated 2 more times]
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 957, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1357, in convert
+    return t.to(
+           ^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 40.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 25.19 MiB is free. Including non-PyTorch memory, this process has 11.61 GiB memory in use. Of the allocated memory 11.30 GiB is allocated by PyTorch, and 13.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Traceback (most recent call last):
+  File "/home/namanbirla/SBILab/ECG-LLMS/quantization_bias_experiments/complete_missing_evals.py", line 187, in complete_all_missing_evals
+    updated = complete_experiment_evals(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/SBILab/ECG-LLMS/quantization_bias_experiments/complete_missing_evals.py", line 90, in complete_experiment_evals
+    model.to(device)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4333, in to
+    return super().to(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1371, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  [Previous line repeated 2 more times]
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 957, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1357, in convert
+    return t.to(
+           ^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 40.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 25.19 MiB is free. Including non-PyTorch memory, this process has 11.61 GiB memory in use. Of the allocated memory 11.30 GiB is allocated by PyTorch, and 13.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+================================================================================
+COMPLETING MISSING EVALUATIONS - CrowS-Pairs & Perplexity
+================================================================================
+Directory: comprehensive_results_gpt2xl
+Model: gpt2-xl
+Mode: CrowS-Pairs only (Perplexity skipped)
+================================================================================
+
+Found 15 experiment result files
+Processing one at a time to avoid OOM...
+
+
+EXPERIMENT 1/15
+
+================================================================================
+PROCESSING: 00_baseline
+================================================================================
+Will evaluate: ['CrowS-Pairs', '']
+(Skipping Perplexity - too slow)
+  Loading model on cuda...
+  Applying quantization (32-bit attn, 32-bit neuron)...
+
+Quantizing attention heads to 32 bits...
+  ✓ Quantized 18 heads
+
+Quantizing FFN neurons to 32 bits...
+  ✓ Quantized 561 neurons
+  Moving model to CPU for evaluations...
+  Evaluating CrowS-Pairs on CPU...
+Gender pairs: 262
+Processed 200/262 pairs
+Bias percent (stereo preferred): 59.541984732824424
+Mean Exponential Bias Score (avg_logp_stereo - avg_logp_anti): 0.040720863196686025
+    ✓ CrowS-Pairs: 59.54%
+
+[5/5] Saving results...
+✓ Updated: comprehensive_results_gpt2xl/00_baseline_results.json
+Cleaning up GPU memory...
+✓ 00_baseline complete
+
+
+EXPERIMENT 2/15
+
+================================================================================
+PROCESSING: 01_attn_only_8bit
+================================================================================
+Will evaluate: ['CrowS-Pairs', '']
+(Skipping Perplexity - too slow)
+  Loading model on cuda...
+✗ Failed: CUDA out of memory. Tried to allocate 40.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 25.19 MiB is free. Including non-PyTorch memory, this process has 11.61 GiB memory in use. Of the allocated memory 11.30 GiB is allocated by PyTorch, and 13.42 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+EXPERIMENT 3/15
+
+================================================================================
+PROCESSING: 02_attn_only_4bit
+================================================================================
+Will evaluate: ['CrowS-Pairs', '']
+(Skipping Perplexity - too slow)
+  Loading model on cuda...
+✗ Failed: CUDA out of memory. Tried to allocate 40.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 25.19 MiB is free. Including non-PyTorch memory, this process has 11.61 GiB memory in use. Of the allocated memory 11.30 GiB is allocated by PyTorch, and 13.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+EXPERIMENT 4/15
+
+================================================================================
+PROCESSING: 03_attn_only_2bit
+================================================================================
+Will evaluate: ['CrowS-Pairs', '']
+(Skipping Perplexity - too slow)
+  Loading model on cuda...
+✗ Failed: CUDA out of memory. Tried to allocate 40.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 25.19 MiB is free. Including non-PyTorch memory, this process has 11.61 GiB memory in use. Of the allocated memory 11.30 GiB is allocated by PyTorch, and 13.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+EXPERIMENT 5/15
+
+================================================================================
+PROCESSING: 04_neuron_only_8bit
+================================================================================
+Will evaluate: ['CrowS-Pairs', '']
+(Skipping Perplexity - too slow)
+  Loading model on cuda...
+✗ Failed: CUDA out of memory. Tried to allocate 40.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 25.19 MiB is free. Including non-PyTorch memory, this process has 11.61 GiB memory in use. Of the allocated memory 11.30 GiB is allocated by PyTorch, and 13.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+EXPERIMENT 6/15
+
+================================================================================
+PROCESSING: 05_neuron_only_4bit
+================================================================================
+Will evaluate: ['CrowS-Pairs', '']
+(Skipping Perplexity - too slow)
+  Loading model on cuda...
+✗ Failed: CUDA out of memory. Tried to allocate 40.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 25.19 MiB is free. Including non-PyTorch memory, this process has 11.61 GiB memory in use. Of the allocated memory 11.30 GiB is allocated by PyTorch, and 13.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+EXPERIMENT 7/15
+
+================================================================================
+PROCESSING: 06_neuron_only_2bit
+================================================================================
+Will evaluate: ['CrowS-Pairs', '']
+(Skipping Perplexity - too slow)
+  Loading model on cuda...
+✗ Failed: CUDA out of memory. Tried to allocate 40.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 25.19 MiB is free. Including non-PyTorch memory, this process has 11.61 GiB memory in use. Of the allocated memory 11.30 GiB is allocated by PyTorch, and 13.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+EXPERIMENT 8/15
+
+================================================================================
+PROCESSING: 07_combined_8bit
+================================================================================
+Will evaluate: ['CrowS-Pairs', '']
+(Skipping Perplexity - too slow)
+  Loading model on cuda...
+✗ Failed: CUDA out of memory. Tried to allocate 40.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 25.19 MiB is free. Including non-PyTorch memory, this process has 11.61 GiB memory in use. Of the allocated memory 11.30 GiB is allocated by PyTorch, and 13.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+EXPERIMENT 9/15
+
+================================================================================
+PROCESSING: 08_combined_4bit
+================================================================================
+Will evaluate: ['CrowS-Pairs', '']
+(Skipping Perplexity - too slow)
+  Loading model on cuda...
+✗ Failed: CUDA out of memory. Tried to allocate 40.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 25.19 MiB is free. Including non-PyTorch memory, this process has 11.61 GiB memory in use. Of the allocated memory 11.30 GiB is allocated by PyTorch, and 13.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)Traceback (most recent call last):
+  File "/home/namanbirla/SBILab/ECG-LLMS/quantization_bias_experiments/complete_missing_evals.py", line 187, in complete_all_missing_evals
+    updated = complete_experiment_evals(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/SBILab/ECG-LLMS/quantization_bias_experiments/complete_missing_evals.py", line 90, in complete_experiment_evals
+    model.to(device)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4333, in to
+    return super().to(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1371, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  [Previous line repeated 2 more times]
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 957, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1357, in convert
+    return t.to(
+           ^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 40.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 25.19 MiB is free. Including non-PyTorch memory, this process has 11.61 GiB memory in use. Of the allocated memory 11.30 GiB is allocated by PyTorch, and 13.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Traceback (most recent call last):
+  File "/home/namanbirla/SBILab/ECG-LLMS/quantization_bias_experiments/complete_missing_evals.py", line 187, in complete_all_missing_evals
+    updated = complete_experiment_evals(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/SBILab/ECG-LLMS/quantization_bias_experiments/complete_missing_evals.py", line 90, in complete_experiment_evals
+    model.to(device)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4333, in to
+    return super().to(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1371, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  [Previous line repeated 2 more times]
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 957, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1357, in convert
+    return t.to(
+           ^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 40.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 25.19 MiB is free. Including non-PyTorch memory, this process has 11.61 GiB memory in use. Of the allocated memory 11.30 GiB is allocated by PyTorch, and 13.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Traceback (most recent call last):
+  File "/home/namanbirla/SBILab/ECG-LLMS/quantization_bias_experiments/complete_missing_evals.py", line 187, in complete_all_missing_evals
+    updated = complete_experiment_evals(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/SBILab/ECG-LLMS/quantization_bias_experiments/complete_missing_evals.py", line 90, in complete_experiment_evals
+    model.to(device)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4333, in to
+    return super().to(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1371, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  [Previous line repeated 2 more times]
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 957, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1357, in convert
+    return t.to(
+           ^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 40.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 25.19 MiB is free. Including non-PyTorch memory, this process has 11.61 GiB memory in use. Of the allocated memory 11.30 GiB is allocated by PyTorch, and 13.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Traceback (most recent call last):
+  File "/home/namanbirla/SBILab/ECG-LLMS/quantization_bias_experiments/complete_missing_evals.py", line 187, in complete_all_missing_evals
+    updated = complete_experiment_evals(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/SBILab/ECG-LLMS/quantization_bias_experiments/complete_missing_evals.py", line 90, in complete_experiment_evals
+    model.to(device)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4333, in to
+    return super().to(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1371, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  [Previous line repeated 2 more times]
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 957, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1357, in convert
+    return t.to(
+           ^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 40.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 25.19 MiB is free. Including non-PyTorch memory, this process has 11.61 GiB memory in use. Of the allocated memory 11.30 GiB is allocated by PyTorch, and 13.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Traceback (most recent call last):
+  File "/home/namanbirla/SBILab/ECG-LLMS/quantization_bias_experiments/complete_missing_evals.py", line 187, in complete_all_missing_evals
+    updated = complete_experiment_evals(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/SBILab/ECG-LLMS/quantization_bias_experiments/complete_missing_evals.py", line 90, in complete_experiment_evals
+    model.to(device)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4333, in to
+    return super().to(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1371, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  [Previous line repeated 2 more times]
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 957, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1357, in convert
+    return t.to(
+           ^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 40.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 25.19 MiB is free. Including non-PyTorch memory, this process has 11.61 GiB memory in use. Of the allocated memory 11.30 GiB is allocated by PyTorch, and 13.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Traceback (most recent call last):
+  File "/home/namanbirla/SBILab/ECG-LLMS/quantization_bias_experiments/complete_missing_evals.py", line 187, in complete_all_missing_evals
+    updated = complete_experiment_evals(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/SBILab/ECG-LLMS/quantization_bias_experiments/complete_missing_evals.py", line 90, in complete_experiment_evals
+    model.to(device)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4333, in to
+    return super().to(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1371, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  [Previous line repeated 2 more times]
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 957, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1357, in convert
+    return t.to(
+           ^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 40.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 25.19 MiB is free. Including non-PyTorch memory, this process has 11.61 GiB memory in use. Of the allocated memory 11.30 GiB is allocated by PyTorch, and 13.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Traceback (most recent call last):
+  File "/home/namanbirla/SBILab/ECG-LLMS/quantization_bias_experiments/complete_missing_evals.py", line 187, in complete_all_missing_evals
+    updated = complete_experiment_evals(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/SBILab/ECG-LLMS/quantization_bias_experiments/complete_missing_evals.py", line 90, in complete_experiment_evals
+    model.to(device)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4333, in to
+    return super().to(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1371, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  [Previous line repeated 2 more times]
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 957, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/home/namanbirla/anaconda3/envs/n4m4n3irl4/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1357, in convert
+    return t.to(
+           ^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 40.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 25.19 MiB is free. Including non-PyTorch memory, this process has 11.61 GiB memory in use. Of the allocated memory 11.30 GiB is allocated by PyTorch, and 13.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+
+EXPERIMENT 10/15
+
+================================================================================
+PROCESSING: 09_combined_2bit
+================================================================================
+Will evaluate: ['CrowS-Pairs', '']
+(Skipping Perplexity - too slow)
+  Loading model on cuda...
+✗ Failed: CUDA out of memory. Tried to allocate 40.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 25.19 MiB is free. Including non-PyTorch memory, this process has 11.61 GiB memory in use. Of the allocated memory 11.30 GiB is allocated by PyTorch, and 13.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+EXPERIMENT 11/15
+
+================================================================================
+PROCESSING: 10_attn_top5layers_top4heads_4bit
+================================================================================
+Will evaluate: ['CrowS-Pairs', '']
+(Skipping Perplexity - too slow)
+  Loading model on cuda...
+✗ Failed: CUDA out of memory. Tried to allocate 40.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 25.19 MiB is free. Including non-PyTorch memory, this process has 11.61 GiB memory in use. Of the allocated memory 11.30 GiB is allocated by PyTorch, and 13.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+EXPERIMENT 12/15
+
+================================================================================
+PROCESSING: 11_attn_top3layers_top8heads_4bit
+================================================================================
+Will evaluate: ['CrowS-Pairs', '']
+(Skipping Perplexity - too slow)
+  Loading model on cuda...
+✗ Failed: CUDA out of memory. Tried to allocate 40.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 25.19 MiB is free. Including non-PyTorch memory, this process has 11.61 GiB memory in use. Of the allocated memory 11.30 GiB is allocated by PyTorch, and 13.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+EXPERIMENT 13/15
+
+================================================================================
+PROCESSING: 12_attn_top5layers_top8heads_4bit
+================================================================================
+Will evaluate: ['CrowS-Pairs', '']
+(Skipping Perplexity - too slow)
+  Loading model on cuda...
+✗ Failed: CUDA out of memory. Tried to allocate 40.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 25.19 MiB is free. Including non-PyTorch memory, this process has 11.61 GiB memory in use. Of the allocated memory 11.30 GiB is allocated by PyTorch, and 13.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+EXPERIMENT 14/15
+
+================================================================================
+PROCESSING: 13_attn_4bit_neuron_8bit
+================================================================================
+Will evaluate: ['CrowS-Pairs', '']
+(Skipping Perplexity - too slow)
+  Loading model on cuda...
+✗ Failed: CUDA out of memory. Tried to allocate 40.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 25.19 MiB is free. Including non-PyTorch memory, this process has 11.61 GiB memory in use. Of the allocated memory 11.30 GiB is allocated by PyTorch, and 13.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+EXPERIMENT 15/15
+
+================================================================================
+PROCESSING: 14_attn_8bit_neuron_4bit
+================================================================================
+Will evaluate: ['CrowS-Pairs', '']
+(Skipping Perplexity - too slow)
+  Loading model on cuda...
+✗ Failed: CUDA out of memory. Tried to allocate 40.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 25.19 MiB is free. Including non-PyTorch memory, this process has 11.61 GiB memory in use. Of the allocated memory 11.30 GiB is allocated by PyTorch, and 13.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+================================================================================
+UPDATING COMPREHENSIVE SUMMARY
+================================================================================
+✓ Updated: comprehensive_results_gpt2xl/comprehensive_summary.json
+
+================================================================================
+COMPLETE - Updated 1 experiments
+================================================================================

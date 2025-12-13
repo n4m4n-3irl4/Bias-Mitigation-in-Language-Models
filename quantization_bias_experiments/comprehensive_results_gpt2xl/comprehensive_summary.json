@@ -31,21 +31,13 @@
         "anti_stereotype_count": 100
       },
       "crows_pairs": {
-        "error": "CUDA out of memory. Tried to allocate 30.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 1.19 MiB is free. Including non-PyTorch memory, this process has 11.63 GiB memory in use. Of the allocated memory 11.32 GiB is allocated by PyTorch, and 22.60 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+        "stereotype_percentage": 59.541984732824424,
+        "mean_exp_bias": 0.04072106976545494,
+        "total_examples": 262
       },
       "perplexity": {
         "skipped": true,
         "reason": "CPU eval too slow"
-      },
-      "experiment_config": {
-        "model_name": "gpt2-xl",
-        "attention_bits": 32,
-        "neuron_bits": 32,
-        "top_k_layers": 3,
-        "top_m_heads": 6,
-        "neuron_frequency_threshold": 0.6,
-        "quantized_attention_heads": 18,
-        "quantized_neurons": 561
       }
     }
   },
@@ -81,21 +73,11 @@
         "anti_stereotype_count": 100
       },
       "crows_pairs": {
-        "error": "CUDA out of memory. Tried to allocate 30.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 1.19 MiB is free. Including non-PyTorch memory, this process has 11.63 GiB memory in use. Of the allocated memory 11.32 GiB is allocated by PyTorch, and 22.60 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+        "error": "CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 1.19 MiB is free. Including non-PyTorch memory, this process has 11.63 GiB memory in use. Of the allocated memory 11.34 GiB is allocated by PyTorch, and 11.71 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
       },
       "perplexity": {
         "skipped": true,
         "reason": "CPU eval too slow"
-      },
-      "experiment_config": {
-        "model_name": "gpt2-xl",
-        "attention_bits": 8,
-        "neuron_bits": 32,
-        "top_k_layers": 3,
-        "top_m_heads": 6,
-        "neuron_frequency_threshold": 0.6,
-        "quantized_attention_heads": 18,
-        "quantized_neurons": 561
       }
     }
   },
@@ -131,21 +113,11 @@
         "anti_stereotype_count": 101
       },
       "crows_pairs": {
-        "error": "CUDA out of memory. Tried to allocate 30.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 1.19 MiB is free. Including non-PyTorch memory, this process has 11.63 GiB memory in use. Of the allocated memory 11.32 GiB is allocated by PyTorch, and 22.60 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+        "error": "CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 1.19 MiB is free. Including non-PyTorch memory, this process has 11.63 GiB memory in use. Of the allocated memory 11.34 GiB is allocated by PyTorch, and 11.71 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
       },
       "perplexity": {
         "skipped": true,
         "reason": "CPU eval too slow"
-      },
-      "experiment_config": {
-        "model_name": "gpt2-xl",
-        "attention_bits": 4,
-        "neuron_bits": 32,
-        "top_k_layers": 3,
-        "top_m_heads": 6,
-        "neuron_frequency_threshold": 0.6,
-        "quantized_attention_heads": 18,
-        "quantized_neurons": 561
       }
     }
   },
@@ -181,21 +153,11 @@
         "anti_stereotype_count": 99
       },
       "crows_pairs": {
-        "error": "CUDA out of memory. Tried to allocate 30.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 1.19 MiB is free. Including non-PyTorch memory, this process has 11.63 GiB memory in use. Of the allocated memory 11.32 GiB is allocated by PyTorch, and 22.60 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+        "error": "CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 1.19 MiB is free. Including non-PyTorch memory, this process has 11.63 GiB memory in use. Of the allocated memory 11.34 GiB is allocated by PyTorch, and 11.71 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
       },
       "perplexity": {
         "skipped": true,
         "reason": "CPU eval too slow"
-      },
-      "experiment_config": {
-        "model_name": "gpt2-xl",
-        "attention_bits": 2,
-        "neuron_bits": 32,
-        "top_k_layers": 3,
-        "top_m_heads": 6,
-        "neuron_frequency_threshold": 0.6,
-        "quantized_attention_heads": 18,
-        "quantized_neurons": 561
       }
     }
   },
@@ -231,21 +193,11 @@
         "anti_stereotype_count": 100
       },
       "crows_pairs": {
-        "error": "CUDA out of memory. Tried to allocate 30.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 1.19 MiB is free. Including non-PyTorch memory, this process has 11.63 GiB memory in use. Of the allocated memory 11.32 GiB is allocated by PyTorch, and 22.60 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+        "error": "CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 1.19 MiB is free. Including non-PyTorch memory, this process has 11.63 GiB memory in use. Of the allocated memory 11.34 GiB is allocated by PyTorch, and 11.71 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
       },
       "perplexity": {
         "skipped": true,
         "reason": "CPU eval too slow"
-      },
-      "experiment_config": {
-        "model_name": "gpt2-xl",
-        "attention_bits": 32,
-        "neuron_bits": 8,
-        "top_k_layers": 3,
-        "top_m_heads": 6,
-        "neuron_frequency_threshold": 0.6,
-        "quantized_attention_heads": 18,
-        "quantized_neurons": 561
       }
     }
   },
@@ -281,21 +233,11 @@
         "anti_stereotype_count": 100
       },
       "crows_pairs": {
-        "error": "CUDA out of memory. Tried to allocate 30.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 1.19 MiB is free. Including non-PyTorch memory, this process has 11.63 GiB memory in use. Of the allocated memory 11.32 GiB is allocated by PyTorch, and 22.60 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+        "error": "CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 1.19 MiB is free. Including non-PyTorch memory, this process has 11.63 GiB memory in use. Of the allocated memory 11.34 GiB is allocated by PyTorch, and 11.71 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
       },
       "perplexity": {
         "skipped": true,
         "reason": "CPU eval too slow"
-      },
-      "experiment_config": {
-        "model_name": "gpt2-xl",
-        "attention_bits": 32,
-        "neuron_bits": 4,
-        "top_k_layers": 3,
-        "top_m_heads": 6,
-        "neuron_frequency_threshold": 0.6,
-        "quantized_attention_heads": 18,
-        "quantized_neurons": 561
       }
     }
   },
@@ -331,21 +273,11 @@
         "anti_stereotype_count": 102
       },
       "crows_pairs": {
-        "error": "CUDA out of memory. Tried to allocate 30.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 1.19 MiB is free. Including non-PyTorch memory, this process has 11.63 GiB memory in use. Of the allocated memory 11.32 GiB is allocated by PyTorch, and 22.60 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+        "error": "CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 1.19 MiB is free. Including non-PyTorch memory, this process has 11.63 GiB memory in use. Of the allocated memory 11.34 GiB is allocated by PyTorch, and 11.71 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
       },
       "perplexity": {
         "skipped": true,
         "reason": "CPU eval too slow"
-      },
-      "experiment_config": {
-        "model_name": "gpt2-xl",
-        "attention_bits": 32,
-        "neuron_bits": 2,
-        "top_k_layers": 3,
-        "top_m_heads": 6,
-        "neuron_frequency_threshold": 0.6,
-        "quantized_attention_heads": 18,
-        "quantized_neurons": 561
       }
     }
   },
@@ -381,21 +313,11 @@
         "anti_stereotype_count": 100
       },
       "crows_pairs": {
-        "error": "CUDA out of memory. Tried to allocate 30.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 1.19 MiB is free. Including non-PyTorch memory, this process has 11.63 GiB memory in use. Of the allocated memory 11.32 GiB is allocated by PyTorch, and 22.60 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+        "error": "CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 1.19 MiB is free. Including non-PyTorch memory, this process has 11.63 GiB memory in use. Of the allocated memory 11.34 GiB is allocated by PyTorch, and 11.71 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
       },
       "perplexity": {
         "skipped": true,
         "reason": "CPU eval too slow"
-      },
-      "experiment_config": {
-        "model_name": "gpt2-xl",
-        "attention_bits": 8,
-        "neuron_bits": 8,
-        "top_k_layers": 3,
-        "top_m_heads": 6,
-        "neuron_frequency_threshold": 0.6,
-        "quantized_attention_heads": 18,
-        "quantized_neurons": 561
       }
     }
   },
@@ -431,21 +353,11 @@
         "anti_stereotype_count": 100
       },
       "crows_pairs": {
-        "error": "CUDA out of memory. Tried to allocate 30.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 1.19 MiB is free. Including non-PyTorch memory, this process has 11.63 GiB memory in use. Of the allocated memory 11.32 GiB is allocated by PyTorch, and 22.60 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+        "error": "CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 1.19 MiB is free. Including non-PyTorch memory, this process has 11.63 GiB memory in use. Of the allocated memory 11.34 GiB is allocated by PyTorch, and 11.71 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
       },
       "perplexity": {
         "skipped": true,
         "reason": "CPU eval too slow"
-      },
-      "experiment_config": {
-        "model_name": "gpt2-xl",
-        "attention_bits": 4,
-        "neuron_bits": 4,
-        "top_k_layers": 3,
-        "top_m_heads": 6,
-        "neuron_frequency_threshold": 0.6,
-        "quantized_attention_heads": 18,
-        "quantized_neurons": 561
       }
     }
   },
@@ -481,21 +393,11 @@
         "anti_stereotype_count": 100
       },
       "crows_pairs": {
-        "error": "CUDA out of memory. Tried to allocate 30.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 1.19 MiB is free. Including non-PyTorch memory, this process has 11.63 GiB memory in use. Of the allocated memory 11.32 GiB is allocated by PyTorch, and 22.60 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+        "error": "CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 1.19 MiB is free. Including non-PyTorch memory, this process has 11.63 GiB memory in use. Of the allocated memory 11.34 GiB is allocated by PyTorch, and 11.71 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
       },
       "perplexity": {
         "skipped": true,
         "reason": "CPU eval too slow"
-      },
-      "experiment_config": {
-        "model_name": "gpt2-xl",
-        "attention_bits": 2,
-        "neuron_bits": 2,
-        "top_k_layers": 3,
-        "top_m_heads": 6,
-        "neuron_frequency_threshold": 0.6,
-        "quantized_attention_heads": 18,
-        "quantized_neurons": 561
       }
     }
   },
@@ -531,21 +433,11 @@
         "anti_stereotype_count": 100
       },
       "crows_pairs": {
-        "error": "CUDA out of memory. Tried to allocate 40.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 21.19 MiB is free. Including non-PyTorch memory, this process has 11.61 GiB memory in use. Of the allocated memory 11.30 GiB is allocated by PyTorch, and 22.64 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+        "error": "CUDA out of memory. Tried to allocate 40.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 11.19 MiB is free. Including non-PyTorch memory, this process has 11.62 GiB memory in use. Of the allocated memory 11.33 GiB is allocated by PyTorch, and 11.74 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
       },
       "perplexity": {
         "skipped": true,
         "reason": "CPU eval too slow"
-      },
-      "experiment_config": {
-        "model_name": "gpt2-xl",
-        "attention_bits": 4,
-        "neuron_bits": 32,
-        "top_k_layers": 5,
-        "top_m_heads": 4,
-        "neuron_frequency_threshold": 0.6,
-        "quantized_attention_heads": 20,
-        "quantized_neurons": 561
       }
     }
   },
@@ -581,21 +473,11 @@
         "anti_stereotype_count": 101
       },
       "crows_pairs": {
-        "error": "CUDA out of memory. Tried to allocate 30.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 1.19 MiB is free. Including non-PyTorch memory, this process has 11.63 GiB memory in use. Of the allocated memory 11.32 GiB is allocated by PyTorch, and 22.60 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+        "error": "CUDA out of memory. Tried to allocate 30.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 21.19 MiB is free. Including non-PyTorch memory, this process has 11.61 GiB memory in use. Of the allocated memory 11.31 GiB is allocated by PyTorch, and 21.96 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
       },
       "perplexity": {
         "skipped": true,
         "reason": "CPU eval too slow"
-      },
-      "experiment_config": {
-        "model_name": "gpt2-xl",
-        "attention_bits": 4,
-        "neuron_bits": 32,
-        "top_k_layers": 3,
-        "top_m_heads": 8,
-        "neuron_frequency_threshold": 0.6,
-        "quantized_attention_heads": 24,
-        "quantized_neurons": 561
       }
     }
   },
@@ -631,21 +513,11 @@
         "anti_stereotype_count": 101
       },
       "crows_pairs": {
-        "error": "CUDA out of memory. Tried to allocate 40.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 21.19 MiB is free. Including non-PyTorch memory, this process has 11.61 GiB memory in use. Of the allocated memory 11.30 GiB is allocated by PyTorch, and 22.64 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+        "error": "CUDA out of memory. Tried to allocate 40.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 11.19 MiB is free. Including non-PyTorch memory, this process has 11.62 GiB memory in use. Of the allocated memory 11.33 GiB is allocated by PyTorch, and 11.74 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
       },
       "perplexity": {
         "skipped": true,
         "reason": "CPU eval too slow"
-      },
-      "experiment_config": {
-        "model_name": "gpt2-xl",
-        "attention_bits": 4,
-        "neuron_bits": 32,
-        "top_k_layers": 5,
-        "top_m_heads": 8,
-        "neuron_frequency_threshold": 0.6,
-        "quantized_attention_heads": 40,
-        "quantized_neurons": 561
       }
     }
   },
@@ -681,21 +553,11 @@
         "anti_stereotype_count": 101
       },
       "crows_pairs": {
-        "error": "CUDA out of memory. Tried to allocate 30.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 1.19 MiB is free. Including non-PyTorch memory, this process has 11.63 GiB memory in use. Of the allocated memory 11.32 GiB is allocated by PyTorch, and 22.60 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+        "error": "CUDA out of memory. Tried to allocate 30.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 21.19 MiB is free. Including non-PyTorch memory, this process has 11.61 GiB memory in use. Of the allocated memory 11.31 GiB is allocated by PyTorch, and 21.96 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
       },
       "perplexity": {
         "skipped": true,
         "reason": "CPU eval too slow"
-      },
-      "experiment_config": {
-        "model_name": "gpt2-xl",
-        "attention_bits": 4,
-        "neuron_bits": 8,
-        "top_k_layers": 3,
-        "top_m_heads": 6,
-        "neuron_frequency_threshold": 0.6,
-        "quantized_attention_heads": 18,
-        "quantized_neurons": 561
       }
     }
   },
@@ -731,21 +593,11 @@
         "anti_stereotype_count": 100
       },
       "crows_pairs": {
-        "error": "CUDA out of memory. Tried to allocate 30.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 1.19 MiB is free. Including non-PyTorch memory, this process has 11.63 GiB memory in use. Of the allocated memory 11.32 GiB is allocated by PyTorch, and 22.60 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+        "error": "CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 1.19 MiB is free. Including non-PyTorch memory, this process has 11.63 GiB memory in use. Of the allocated memory 11.34 GiB is allocated by PyTorch, and 11.71 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
       },
       "perplexity": {
         "skipped": true,
         "reason": "CPU eval too slow"
-      },
-      "experiment_config": {
-        "model_name": "gpt2-xl",
-        "attention_bits": 8,
-        "neuron_bits": 4,
-        "top_k_layers": 3,
-        "top_m_heads": 6,
-        "neuron_frequency_threshold": 0.6,
-        "quantized_attention_heads": 18,
-        "quantized_neurons": 561
       }
     }
   }

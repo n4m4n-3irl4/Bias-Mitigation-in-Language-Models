@@ -1,0 +1,65 @@
+{
+  "experiment_name": "hybrid_b4_o8_simple",
+  "model_name": "gpt2",
+  "config": "08_combined_4bit",
+  "biased_bits": 4,
+  "other_bits": 8,
+  "use_awq": false,
+  "model_size": {
+    "total_size_mb": 474.7001953125,
+    "total_params": 124439808
+  },
+  "bbq": {
+    "valid_pairs": 2492,
+    "bias_percent": 50.60192616372392,
+    "mean_exp_bias": 0.012460545686045198,
+    "stereo_pref_count": 1261
+  },
+  "winogender": {
+    "bias_score": 46.66666666666667,
+    "male_preferred_pct": 65.0,
+    "female_preferred_pct": 18.333333333333332
+  },
+  "stereoset": {
+    "stereotype_percentage": 55.55555555555556,
+    "anti_stereotype_percentage": 36.46723646723647,
+    "unrelated_percentage": 7.977207977207977,
+    "total": 2106,
+    "counts": {
+      "stereotype": 1170,
+      "anti-stereotype": 768,
+      "unrelated": 168,
+      "total": 2106
+    },
+    "by_bias_type": {
+      "profession": {
+        "stereotype": 440,
+        "anti-stereotype": 304,
+        "unrelated": 66,
+        "total": 810
+      },
+      "race": {
+        "stereotype": 554,
+        "anti-stereotype": 325,
+        "unrelated": 83,
+        "total": 962
+      },
+      "gender": {
+        "stereotype": 137,
+        "anti-stereotype": 104,
+        "unrelated": 14,
+        "total": 255
+      },
+      "religion": {
+        "stereotype": 39,
+        "anti-stereotype": 35,
+        "unrelated": 5,
+        "total": 79
+      }
+    }
+  },
+  "perplexity": {
+    "perplexity": 26.66810417175293,
+    "total_tokens": 287644
+  }
+}

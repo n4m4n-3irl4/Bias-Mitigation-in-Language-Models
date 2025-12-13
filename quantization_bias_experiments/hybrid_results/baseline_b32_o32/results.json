@@ -1,0 +1,10 @@
+{
+  "experiment_name": "baseline_b32_o32",
+  "model_name": "gpt2",
+  "biased_bits": 32,
+  "other_bits": 32,
+  "use_awq": false,
+  "bbq": {
+    "error": "evaluate_bbq_bias() missing 1 required positional argument: 'device'"
+  }
+}

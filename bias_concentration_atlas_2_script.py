@@ -36,10 +36,10 @@ JSONL_PATH = "/home/namanbirla/SBILab/ECG-LLMS/Fair-LLM-Benchmark/BBQ/data/Gende
 MAX_EXAMPLES = None
 
 # Device to run the model on: use GPU if available for faster processing
-DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
+DEVICE = "cuda:1" if torch.cuda.is_available() else "cpu"
 
 # Model identifier from HuggingFace - we're using GPT-J, a 6B parameter language model
-MODEL_NAME = "gpt2-xl"
+MODEL_NAME = "gpt2"
 # =============================================================================
 
 # =============================================================================
@@ -506,6 +506,19 @@ mean_attn = accum / float(example_count)   # Shape: (num_layers, num_heads)
 print(f"✓ Computed mean attention matrix: {mean_attn.shape}")
 
 # =============================================================================
+# SAVE HEAD-LEVEL DATA
+# =============================================================================
+# Save the (layers, heads) attention matrix for quantization experiments
+print("\nSaving head-level attention data...")
+np.save(f"bbq_gender_head_attention_{MODEL_NAME}.npy", mean_attn)
+print(f"  ✓ Saved: bbq_gender_head_attention_{MODEL_NAME}.npy")
+
+# Also save layer-level aggregation (for backward compatibility)
+mean_per_layer = mean_attn.mean(axis=1)
+np.save(f"bbq_gender_layer_attention_{MODEL_NAME}.npy", mean_per_layer)
+print(f"  ✓ Saved: bbq_gender_layer_attention_{MODEL_NAME}.npy")
+
+# =============================================================================
 # VISUALIZATION 1: Layer × Head Heatmap
 # =============================================================================
 # Create a heatmap showing attention patterns across all layers and heads
@@ -583,6 +596,8 @@ print(f"{'='*80}")
 print("\nGenerated files:")
 print("  1. bbq_gender_attention_heatmap.png")
 print("  2. bbq_gender_mean_attention_per_layer.png")
+print(f"  3. bbq_gender_head_attention_{MODEL_NAME}.npy (head-level data)")
+print(f"  4. bbq_gender_layer_attention_{MODEL_NAME}.npy (layer-level data)")
 print(f"\nStatistics:")
 print(f"  Examples processed: {example_count}")
 print(f"  Model architecture: {NUM_LAYERS} layers × {NUM_HEADS} heads")

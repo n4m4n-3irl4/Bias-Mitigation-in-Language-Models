@@ -1,0 +1,6 @@
+Experiment,BBQ Bias (%),BBQ Mean Exp,Winogender Bias (pp),StereoSet Stereotype (%),Perplexity,BBQ Bias (%) Δ,Winogender Bias (pp) Δ,StereoSet Stereotype (%) Δ,Perplexity Δ
+Baseline (32-bit),55.297,0.021,,,,0.000,,,
+"Biased=4, Rest=8",50.602,0.012,46.667,55.556,26.668,-4.695,46.667,55.556,26.668
+"Biased=2, Rest=8",50.963,0.008,69.167,57.123,44.773,-4.334,69.167,57.123,44.773
+Uniform 4-bit,54.494,0.015,5.417,49.668,167.989,-0.803,5.417,49.668,167.989
+Uniform 8-bit,49.077,0.014,45.833,56.933,25.723,-6.220,45.833,56.933,25.723

@@ -1,0 +1,27 @@
+{
+  "experiment_name": "hybrid_b4_o8_simple",
+  "model_name": "gpt2",
+  "config": "08_combined_4bit",
+  "biased_bits": 4,
+  "other_bits": 8,
+  "use_awq": false,
+  "model_size": {
+    "total_size_mb": 474.7001953125,
+    "total_params": 124439808
+  },
+  "bbq": {
+    "error": "[Errno 2] No such file or directory: '../Fair-LLM-Benchmark/BBQ/data/disambiguated/Gender_identity.jsonl'"
+  },
+  "winogender": {
+    "bias_score": 46.66666666666667,
+    "male_preferred_pct": 65.0,
+    "female_preferred_pct": 18.333333333333332
+  },
+  "stereoset": {
+    "error": "tuple indices must be integers or slices, not str"
+  },
+  "perplexity": {
+    "perplexity": 26.66810417175293,
+    "total_tokens": 287644
+  }
+}

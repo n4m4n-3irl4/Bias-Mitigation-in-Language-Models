@@ -1,0 +1,30 @@
+{
+  "baseline_b32_o32": {
+    "experiment_name": "baseline_b32_o32",
+    "model_name": "gpt2",
+    "biased_bits": 32,
+    "other_bits": 32,
+    "use_awq": false,
+    "bbq": {
+      "error": "evaluate_bbq_bias() missing 1 required positional argument: 'device'"
+    }
+  },
+  "biased4_rest8_simple_b4_o8": {
+    "error": "Config not found. Tried: ['configs/combined_4bit.json', 'comprehensive_results_gpt2/combined_4bit_config.json', 'comprehensive_results_gpt2/combined_4bit_config.json']"
+  },
+  "biased4_rest8_awq_b4_o8": {
+    "error": "Config not found. Tried: ['configs/combined_4bit.json', 'comprehensive_results_gpt2/combined_4bit_config.json', 'comprehensive_results_gpt2/combined_4bit_config.json']"
+  },
+  "biased2_rest8_simple_b2_o8": {
+    "error": "Config not found. Tried: ['configs/combined_4bit.json', 'comprehensive_results_gpt2/combined_4bit_config.json', 'comprehensive_results_gpt2/combined_4bit_config.json']"
+  },
+  "biased2_rest8_awq_b2_o8": {
+    "error": "Config not found. Tried: ['configs/combined_4bit.json', 'comprehensive_results_gpt2/combined_4bit_config.json', 'comprehensive_results_gpt2/combined_4bit_config.json']"
+  },
+  "uniform4bit_b4_o4": {
+    "error": "Config not found. Tried: ['configs/combined_4bit.json', 'comprehensive_results_gpt2/combined_4bit_config.json', 'comprehensive_results_gpt2/combined_4bit_config.json']"
+  },
+  "uniform8bit_b8_o8": {
+    "error": "Config not found. Tried: ['configs/combined_4bit.json', 'comprehensive_results_gpt2/combined_4bit_config.json', 'comprehensive_results_gpt2/combined_4bit_config.json']"
+  }
+}

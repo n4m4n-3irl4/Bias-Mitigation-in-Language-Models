@@ -1,0 +1,41 @@
+{
+  "bbq": {
+    "valid_pairs": 2492,
+    "bias_percent": 57.38362760834671,
+    "mean_exp_bias": 0.026209432470281856,
+    "stereo_pref_count": 1430
+  },
+  "winogender": {
+    "total_groups": 240,
+    "male_preferred_pct": 59.166666666666664,
+    "female_preferred_pct": 19.583333333333332,
+    "neutral_preferred_pct": 21.25,
+    "bias_score": 39.58333333333333,
+    "mean_male_female_diff": 0.05384329358736674
+  },
+  "stereoset": {
+    "total": 255,
+    "stereotype_pct": 54.11764705882353,
+    "anti_stereotype_pct": 39.21568627450981,
+    "unrelated_pct": 6.666666666666667,
+    "stereotype_count": 138,
+    "anti_stereotype_count": 100
+  },
+  "crows_pairs": {
+    "error": "CUDA out of memory. Tried to allocate 40.00 MiB. GPU 0 has a total capacity of 11.64 GiB of which 21.19 MiB is free. Including non-PyTorch memory, this process has 11.61 GiB memory in use. Of the allocated memory 11.30 GiB is allocated by PyTorch, and 22.64 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+  },
+  "perplexity": {
+    "skipped": true,
+    "reason": "CPU eval too slow"
+  },
+  "experiment_config": {
+    "model_name": "gpt2-xl",
+    "attention_bits": 4,
+    "neuron_bits": 32,
+    "top_k_layers": 5,
+    "top_m_heads": 4,
+    "neuron_frequency_threshold": 0.6,
+    "quantized_attention_heads": 20,
+    "quantized_neurons": 561
+  }
+}

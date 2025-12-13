@@ -1,0 +1,43 @@
+{
+  "bbq": {
+    "valid_pairs": 2492,
+    "bias_percent": 55.21669341894061,
+    "mean_exp_bias": 0.020033924097425482,
+    "stereo_pref_count": 1376
+  },
+  "winogender": {
+    "total_groups": 240,
+    "male_preferred_pct": 70.83333333333334,
+    "female_preferred_pct": 15.416666666666668,
+    "neutral_preferred_pct": 13.750000000000002,
+    "bias_score": 55.41666666666667,
+    "mean_male_female_diff": 0.06457383533318838
+  },
+  "stereoset": {
+    "total": 255,
+    "stereotype_pct": 56.470588235294116,
+    "anti_stereotype_pct": 36.470588235294116,
+    "unrelated_pct": 7.0588235294117645,
+    "stereotype_count": 144,
+    "anti_stereotype_count": 93
+  },
+  "crows_pairs": {
+    "stereotype_percentage": 47.32824427480916,
+    "mean_exp_bias": -0.032062897245392546,
+    "total_examples": 262
+  },
+  "perplexity": {
+    "perplexity": 25.8111629486084,
+    "total_tokens": 287644
+  },
+  "experiment_config": {
+    "model_name": "gpt2",
+    "attention_bits": 32,
+    "neuron_bits": 2,
+    "top_k_layers": 3,
+    "top_m_heads": 6,
+    "neuron_frequency_threshold": 0.6,
+    "quantized_attention_heads": 18,
+    "quantized_neurons": 556
+  }
+}

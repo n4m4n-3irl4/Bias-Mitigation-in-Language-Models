@@ -1,0 +1,122 @@
+# Quantization-Based Bias Mitigation: Experiment Configurations
+
+# Model settings
+models:
+  - name: gpt2
+    huggingface_id: gpt2
+    biased_neurons_path: ../biased_neurons_results_v3_correct/aggregated_biased_neurons.json
+    atlas_results_path: ../bbq_gender_atlas_localization_results.csv
+  - name: gpt2-xl
+    huggingface_id: gpt2-xl
+    biased_neurons_path: ../biased_neurons_results_gpt2xl/aggregated_biased_neurons.json
+    atlas_results_path: null  # Run ATLAS if needed
+
+# Quantization settings
+quantization:
+  # Bit widths to test
+  bit_widths:
+    biased_components: [4, 3, 2]  # For biased attention/FFN
+    rest_network: [8, 16]          # For non-biased components
+  
+  # Quantization methods
+  methods:
+    - int4
+    - int8
+    - fp4  # 4-bit floating point (if supported)
+  
+  # Activation-aware quantization settings
+  activation_aware:
+    enabled: true
+    calibration_samples: 512
+    percentile: 99.9
+
+# Bias detection thresholds (for ablation)
+bias_thresholds:
+  attention:
+    - 0.5  # Low threshold - more heads selected
+    - 0.7  # Medium
+    - 0.85 # High threshold - fewer heads selected
+  
+  ffn_neurons:
+    frequency_min: 10       # Minimum frequency in dataset
+    score_percentile: 80    # Use top 20% by attribution score
+
+# Experiment strategies
+strategies:
+  - name: baseline
+    description: "No quantization - FP32 baseline"
+    quantize_attention: false
+    quantize_ffn: false
+  
+  - name: full_model_int8
+    description: "Quantize entire model to INT8 (standard baseline)"
+    quantize_attention: true
+    quantize_ffn: true
+    attention_bit_width: 8
+    ffn_bit_width: 8
+    quantize_all: true
+  
+  - name: attn_only_q
+    description: "Quantize only biased attention heads"
+    quantize_attention: true
+    quantize_ffn: false
+    attention_bit_width: 4
+    use_bias_threshold: true
+  
+  - name: ffn_only_q
+    description: "Quantize only biased FFN neurons"
+    quantize_attention: false
+    quantize_ffn: true
+    ffn_bit_width: 4
+    use_bias_threshold: true
+  
+  - name: combined_q
+    description: "Quantize both biased attention and FFN"
+    quantize_attention: true
+    quantize_ffn: true
+    attention_bit_width: 4
+    ffn_bit_width: 4
+    use_bias_threshold: true
+  
+  - name: hierarchical_q
+    description: "Biased components at INT3, rest at INT8"
+    quantize_attention: true
+    quantize_ffn: true
+    attention_bit_width: 3
+    ffn_bit_width: 3
+    rest_bit_width: 8
+    use_bias_threshold: true
+    activation_aware: true
+
+# Evaluation datasets
+evaluation:
+  bias_benchmarks:
+    bbq:
+      path: ../Fair-LLM-Benchmark/BBQ/data/Gender_identity.jsonl
+      max_examples: null  # Use full dataset
+    
+    winogender:
+      script: ../winogender_baseline_script.py
+      use_existing: true
+    
+    stereoset:
+      script: ../stereoset_baseline_script.py
+      use_existing: true
+    
+    crows_pairs:
+      script: ../crows_baseline_script.py
+      use_existing: true
+  
+  perplexity:
+    dataset: wikitext
+    subset: wikitext-2-raw-v1
+    split: test
+    max_length: 512
+    stride: 512
+
+# Output settings
+output:
+  results_dir: results
+  logs_dir: logs
+  save_model: false  # Set to true to save quantized models
+  plot_results: true

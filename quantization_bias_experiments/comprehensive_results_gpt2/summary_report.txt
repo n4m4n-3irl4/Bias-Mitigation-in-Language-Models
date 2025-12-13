@@ -1,0 +1,22 @@
+================================================================================
+COMPREHENSIVE ABLATION STUDY - SUMMARY REPORT
+================================================================================
+
+BASELINE METRICS:
+  BBQ Bias: 55.30%
+  Winogender Bias: 54.58pp
+  StereoSet Stereotype: 56.08%
+  CrowS-Pairs Stereotype: 48.85%
+  Perplexity: 25.17
+
+TOP 5 EXPERIMENTS (by CrowS-Pairs bias reduction):
+1. 10_attn_top5layers_top4heads_4bit: CrowS Δ=1.15pp, PPL Δ=1.32
+2. 12_attn_top5layers_top8heads_4bit: CrowS Δ=0.76pp, PPL Δ=2.56
+3. 04_neuron_only_8bit: CrowS Δ=0.38pp, PPL Δ=-0.00
+4. 00_baseline: CrowS Δ=0.00pp, PPL Δ=0.00
+5. 05_neuron_only_4bit: CrowS Δ=0.00pp, PPL Δ=0.02
+
+BEST BIAS-PERFORMANCE TRADE-OFF:
+  08_combined_4bit: Quantize both attention + neurons (4-bit)
+  Bias reduction: -3.82pp
+  PPL cost: 0.98

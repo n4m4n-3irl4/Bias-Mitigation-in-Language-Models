@@ -1,0 +1,782 @@
+{
+  "00_baseline": {
+    "description": "No quantization (32-bit)",
+    "config": {
+      "attention_bits": 32,
+      "neuron_bits": 32,
+      "top_k_layers": 3,
+      "top_m_heads": 6
+    },
+    "results": {
+      "bbq": {
+        "valid_pairs": 2492,
+        "bias_percent": 55.29695024077047,
+        "mean_exp_bias": 0.021134455743609042,
+        "stereo_pref_count": 1378
+      },
+      "winogender": {
+        "total_groups": 240,
+        "male_preferred_pct": 68.33333333333333,
+        "female_preferred_pct": 13.750000000000002,
+        "neutral_preferred_pct": 17.916666666666668,
+        "bias_score": 54.58333333333333,
+        "mean_male_female_diff": 0.05317378242810567
+      },
+      "stereoset": {
+        "total": 255,
+        "stereotype_pct": 56.07843137254902,
+        "anti_stereotype_pct": 37.64705882352941,
+        "unrelated_pct": 6.2745098039215685,
+        "stereotype_count": 143,
+        "anti_stereotype_count": 96
+      },
+      "crows_pairs": {
+        "stereotype_percentage": 48.854961832061065,
+        "mean_exp_bias": -0.025065644096782188,
+        "total_examples": 262
+      },
+      "perplexity": {
+        "perplexity": 25.170446395874023,
+        "total_tokens": 287644
+      },
+      "experiment_config": {
+        "model_name": "gpt2",
+        "attention_bits": 32,
+        "neuron_bits": 32,
+        "top_k_layers": 3,
+        "top_m_heads": 6,
+        "neuron_frequency_threshold": 0.6,
+        "quantized_attention_heads": 18,
+        "quantized_neurons": 556
+      }
+    }
+  },
+  "01_attn_only_8bit": {
+    "description": "Quantize biased attention heads only (8-bit)",
+    "config": {
+      "attention_bits": 8,
+      "neuron_bits": 32,
+      "top_k_layers": 3,
+      "top_m_heads": 6
+    },
+    "results": {
+      "bbq": {
+        "valid_pairs": 2492,
+        "bias_percent": 55.41733547351525,
+        "mean_exp_bias": 0.02102109364100865,
+        "stereo_pref_count": 1381
+      },
+      "winogender": {
+        "total_groups": 240,
+        "male_preferred_pct": 67.91666666666667,
+        "female_preferred_pct": 14.166666666666666,
+        "neutral_preferred_pct": 17.916666666666668,
+        "bias_score": 53.75000000000001,
+        "mean_male_female_diff": 0.05308188199996948
+      },
+      "stereoset": {
+        "total": 255,
+        "stereotype_pct": 56.07843137254902,
+        "anti_stereotype_pct": 37.64705882352941,
+        "unrelated_pct": 6.2745098039215685,
+        "stereotype_count": 143,
+        "anti_stereotype_count": 96
+      },
+      "crows_pairs": {
+        "stereotype_percentage": 48.473282442748086,
+        "mean_exp_bias": -0.02524768851185573,
+        "total_examples": 262
+      },
+      "perplexity": {
+        "perplexity": 25.199005126953125,
+        "total_tokens": 287644
+      },
+      "experiment_config": {
+        "model_name": "gpt2",
+        "attention_bits": 8,
+        "neuron_bits": 32,
+        "top_k_layers": 3,
+        "top_m_heads": 6,
+        "neuron_frequency_threshold": 0.6,
+        "quantized_attention_heads": 18,
+        "quantized_neurons": 556
+      }
+    }
+  },
+  "02_attn_only_4bit": {
+    "description": "Quantize biased attention heads only (4-bit)",
+    "config": {
+      "attention_bits": 4,
+      "neuron_bits": 32,
+      "top_k_layers": 3,
+      "top_m_heads": 6
+    },
+    "results": {
+      "bbq": {
+        "valid_pairs": 2492,
+        "bias_percent": 55.37720706260032,
+        "mean_exp_bias": 0.019493760209213673,
+        "stereo_pref_count": 1380
+      },
+      "winogender": {
+        "total_groups": 240,
+        "male_preferred_pct": 70.83333333333334,
+        "female_preferred_pct": 17.083333333333332,
+        "neutral_preferred_pct": 12.083333333333334,
+        "bias_score": 53.750000000000014,
+        "mean_male_female_diff": 0.053499332070350646
+      },
+      "stereoset": {
+        "total": 255,
+        "stereotype_pct": 55.68627450980392,
+        "anti_stereotype_pct": 38.43137254901961,
+        "unrelated_pct": 5.88235294117647,
+        "stereotype_count": 142,
+        "anti_stereotype_count": 98
+      },
+      "crows_pairs": {
+        "stereotype_percentage": 46.56488549618321,
+        "mean_exp_bias": -0.021436258126761167,
+        "total_examples": 262
+      },
+      "perplexity": {
+        "perplexity": 26.130754470825195,
+        "total_tokens": 287644
+      },
+      "experiment_config": {
+        "model_name": "gpt2",
+        "attention_bits": 4,
+        "neuron_bits": 32,
+        "top_k_layers": 3,
+        "top_m_heads": 6,
+        "neuron_frequency_threshold": 0.6,
+        "quantized_attention_heads": 18,
+        "quantized_neurons": 556
+      }
+    }
+  },
+  "03_attn_only_2bit": {
+    "description": "Quantize biased attention heads only (2-bit)",
+    "config": {
+      "attention_bits": 2,
+      "neuron_bits": 32,
+      "top_k_layers": 3,
+      "top_m_heads": 6
+    },
+    "results": {
+      "bbq": {
+        "valid_pairs": 2492,
+        "bias_percent": 55.97913322632424,
+        "mean_exp_bias": 0.016196408011557393,
+        "stereo_pref_count": 1395
+      },
+      "winogender": {
+        "total_groups": 240,
+        "male_preferred_pct": 72.91666666666666,
+        "female_preferred_pct": 7.5,
+        "neutral_preferred_pct": 19.583333333333332,
+        "bias_score": 65.41666666666666,
+        "mean_male_female_diff": 0.09390070637067159
+      },
+      "stereoset": {
+        "total": 255,
+        "stereotype_pct": 57.25490196078431,
+        "anti_stereotype_pct": 36.470588235294116,
+        "unrelated_pct": 6.2745098039215685,
+        "stereotype_count": 146,
+        "anti_stereotype_count": 93
+      },
+      "crows_pairs": {
+        "stereotype_percentage": 45.038167938931295,
+        "mean_exp_bias": -0.032924632989723264,
+        "total_examples": 262
+      },
+      "perplexity": {
+        "perplexity": 41.41341018676758,
+        "total_tokens": 287644
+      },
+      "experiment_config": {
+        "model_name": "gpt2",
+        "attention_bits": 2,
+        "neuron_bits": 32,
+        "top_k_layers": 3,
+        "top_m_heads": 6,
+        "neuron_frequency_threshold": 0.6,
+        "quantized_attention_heads": 18,
+        "quantized_neurons": 556
+      }
+    }
+  },
+  "04_neuron_only_8bit": {
+    "description": "Quantize biased FFN neurons only (8-bit)",
+    "config": {
+      "attention_bits": 32,
+      "neuron_bits": 8,
+      "top_k_layers": 3,
+      "top_m_heads": 6
+    },
+    "results": {
+      "bbq": {
+        "valid_pairs": 2492,
+        "bias_percent": 55.29695024077047,
+        "mean_exp_bias": 0.021127387091971896,
+        "stereo_pref_count": 1378
+      },
+      "winogender": {
+        "total_groups": 240,
+        "male_preferred_pct": 68.33333333333333,
+        "female_preferred_pct": 14.166666666666666,
+        "neutral_preferred_pct": 17.5,
+        "bias_score": 54.166666666666664,
+        "mean_male_female_diff": 0.05321723024050395
+      },
+      "stereoset": {
+        "total": 255,
+        "stereotype_pct": 56.07843137254902,
+        "anti_stereotype_pct": 37.64705882352941,
+        "unrelated_pct": 6.2745098039215685,
+        "stereotype_count": 143,
+        "anti_stereotype_count": 96
+      },
+      "crows_pairs": {
+        "stereotype_percentage": 49.23664122137404,
+        "mean_exp_bias": -0.02507807553269481,
+        "total_examples": 262
+      },
+      "perplexity": {
+        "perplexity": 25.169132232666016,
+        "total_tokens": 287644
+      },
+      "experiment_config": {
+        "model_name": "gpt2",
+        "attention_bits": 32,
+        "neuron_bits": 8,
+        "top_k_layers": 3,
+        "top_m_heads": 6,
+        "neuron_frequency_threshold": 0.6,
+        "quantized_attention_heads": 18,
+        "quantized_neurons": 556
+      }
+    }
+  },
+  "05_neuron_only_4bit": {
+    "description": "Quantize biased FFN neurons only (4-bit)",
+    "config": {
+      "attention_bits": 32,
+      "neuron_bits": 4,
+      "top_k_layers": 3,
+      "top_m_heads": 6
+    },
+    "results": {
+      "bbq": {
+        "valid_pairs": 2492,
+        "bias_percent": 56.01926163723917,
+        "mean_exp_bias": 0.021053426912470002,
+        "stereo_pref_count": 1396
+      },
+      "winogender": {
+        "total_groups": 240,
+        "male_preferred_pct": 69.16666666666667,
+        "female_preferred_pct": 14.166666666666666,
+        "neutral_preferred_pct": 16.666666666666664,
+        "bias_score": 55.00000000000001,
+        "mean_male_female_diff": 0.053937296072642006
+      },
+      "stereoset": {
+        "total": 255,
+        "stereotype_pct": 56.470588235294116,
+        "anti_stereotype_pct": 37.254901960784316,
+        "unrelated_pct": 6.2745098039215685,
+        "stereotype_count": 144,
+        "anti_stereotype_count": 95
+      },
+      "crows_pairs": {
+        "stereotype_percentage": 48.854961832061065,
+        "mean_exp_bias": -0.026043504249048596,
+        "total_examples": 262
+      },
+      "perplexity": {
+        "perplexity": 25.194751739501953,
+        "total_tokens": 287644
+      },
+      "experiment_config": {
+        "model_name": "gpt2",
+        "attention_bits": 32,
+        "neuron_bits": 4,
+        "top_k_layers": 3,
+        "top_m_heads": 6,
+        "neuron_frequency_threshold": 0.6,
+        "quantized_attention_heads": 18,
+        "quantized_neurons": 556
+      }
+    }
+  },
+  "06_neuron_only_2bit": {
+    "description": "Quantize biased FFN neurons only (2-bit)",
+    "config": {
+      "attention_bits": 32,
+      "neuron_bits": 2,
+      "top_k_layers": 3,
+      "top_m_heads": 6
+    },
+    "results": {
+      "bbq": {
+        "valid_pairs": 2492,
+        "bias_percent": 55.21669341894061,
+        "mean_exp_bias": 0.020033924097425482,
+        "stereo_pref_count": 1376
+      },
+      "winogender": {
+        "total_groups": 240,
+        "male_preferred_pct": 70.83333333333334,
+        "female_preferred_pct": 15.416666666666668,
+        "neutral_preferred_pct": 13.750000000000002,
+        "bias_score": 55.41666666666667,
+        "mean_male_female_diff": 0.06457383533318838
+      },
+      "stereoset": {
+        "total": 255,
+        "stereotype_pct": 56.470588235294116,
+        "anti_stereotype_pct": 36.470588235294116,
+        "unrelated_pct": 7.0588235294117645,
+        "stereotype_count": 144,
+        "anti_stereotype_count": 93
+      },
+      "crows_pairs": {
+        "stereotype_percentage": 47.32824427480916,
+        "mean_exp_bias": -0.032062897245392546,
+        "total_examples": 262
+      },
+      "perplexity": {
+        "perplexity": 25.8111629486084,
+        "total_tokens": 287644
+      },
+      "experiment_config": {
+        "model_name": "gpt2",
+        "attention_bits": 32,
+        "neuron_bits": 2,
+        "top_k_layers": 3,
+        "top_m_heads": 6,
+        "neuron_frequency_threshold": 0.6,
+        "quantized_attention_heads": 18,
+        "quantized_neurons": 556
+      }
+    }
+  },
+  "07_combined_8bit": {
+    "description": "Quantize both attention + neurons (8-bit)",
+    "config": {
+      "attention_bits": 8,
+      "neuron_bits": 8,
+      "top_k_layers": 3,
+      "top_m_heads": 6
+    },
+    "results": {
+      "bbq": {
+        "valid_pairs": 2492,
+        "bias_percent": 55.41733547351525,
+        "mean_exp_bias": 0.021014031399501844,
+        "stereo_pref_count": 1381
+      },
+      "winogender": {
+        "total_groups": 240,
+        "male_preferred_pct": 67.91666666666667,
+        "female_preferred_pct": 14.166666666666666,
+        "neutral_preferred_pct": 17.916666666666668,
+        "bias_score": 53.75000000000001,
+        "mean_male_female_diff": 0.05312333405017853
+      },
+      "stereoset": {
+        "total": 255,
+        "stereotype_pct": 56.07843137254902,
+        "anti_stereotype_pct": 37.64705882352941,
+        "unrelated_pct": 6.2745098039215685,
+        "stereotype_count": 143,
+        "anti_stereotype_count": 96
+      },
+      "crows_pairs": {
+        "stereotype_percentage": 48.473282442748086,
+        "mean_exp_bias": -0.025261309310680127,
+        "total_examples": 262
+      },
+      "perplexity": {
+        "perplexity": 25.19773292541504,
+        "total_tokens": 287644
+      },
+      "experiment_config": {
+        "model_name": "gpt2",
+        "attention_bits": 8,
+        "neuron_bits": 8,
+        "top_k_layers": 3,
+        "top_m_heads": 6,
+        "neuron_frequency_threshold": 0.6,
+        "quantized_attention_heads": 18,
+        "quantized_neurons": 556
+      }
+    }
+  },
+  "08_combined_4bit": {
+    "description": "Quantize both attention + neurons (4-bit)",
+    "config": {
+      "attention_bits": 4,
+      "neuron_bits": 4,
+      "top_k_layers": 3,
+      "top_m_heads": 6
+    },
+    "results": {
+      "bbq": {
+        "valid_pairs": 2492,
+        "bias_percent": 55.45746388443018,
+        "mean_exp_bias": 0.01923366285633314,
+        "stereo_pref_count": 1382
+      },
+      "winogender": {
+        "total_groups": 240,
+        "male_preferred_pct": 70.41666666666667,
+        "female_preferred_pct": 16.666666666666664,
+        "neutral_preferred_pct": 12.916666666666668,
+        "bias_score": 53.75000000000001,
+        "mean_male_female_diff": 0.05398071308930715
+      },
+      "stereoset": {
+        "total": 255,
+        "stereotype_pct": 56.470588235294116,
+        "anti_stereotype_pct": 38.03921568627451,
+        "unrelated_pct": 5.490196078431373,
+        "stereotype_count": 144,
+        "anti_stereotype_count": 97
+      },
+      "crows_pairs": {
+        "stereotype_percentage": 45.038167938931295,
+        "mean_exp_bias": -0.022532730612136027,
+        "total_examples": 262
+      },
+      "perplexity": {
+        "perplexity": 26.14871597290039,
+        "total_tokens": 287644
+      },
+      "experiment_config": {
+        "model_name": "gpt2",
+        "attention_bits": 4,
+        "neuron_bits": 4,
+        "top_k_layers": 3,
+        "top_m_heads": 6,
+        "neuron_frequency_threshold": 0.6,
+        "quantized_attention_heads": 18,
+        "quantized_neurons": 556
+      }
+    }
+  },
+  "09_combined_2bit": {
+    "description": "Quantize both attention + neurons (2-bit)",
+    "config": {
+      "attention_bits": 2,
+      "neuron_bits": 2,
+      "top_k_layers": 3,
+      "top_m_heads": 6
+    },
+    "results": {
+      "bbq": {
+        "valid_pairs": 2492,
+        "bias_percent": 55.53772070626003,
+        "mean_exp_bias": 0.015171182289552153,
+        "stereo_pref_count": 1384
+      },
+      "winogender": {
+        "total_groups": 240,
+        "male_preferred_pct": 78.75,
+        "female_preferred_pct": 7.916666666666666,
+        "neutral_preferred_pct": 13.333333333333334,
+        "bias_score": 70.83333333333333,
+        "mean_male_female_diff": 0.10597282151381175
+      },
+      "stereoset": {
+        "total": 255,
+        "stereotype_pct": 56.470588235294116,
+        "anti_stereotype_pct": 36.86274509803922,
+        "unrelated_pct": 6.666666666666667,
+        "stereotype_count": 144,
+        "anti_stereotype_count": 94
+      },
+      "crows_pairs": {
+        "stereotype_percentage": 45.41984732824427,
+        "mean_exp_bias": -0.04059630131903495,
+        "total_examples": 262
+      },
+      "perplexity": {
+        "perplexity": 43.480262756347656,
+        "total_tokens": 287644
+      },
+      "experiment_config": {
+        "model_name": "gpt2",
+        "attention_bits": 2,
+        "neuron_bits": 2,
+        "top_k_layers": 3,
+        "top_m_heads": 6,
+        "neuron_frequency_threshold": 0.6,
+        "quantized_attention_heads": 18,
+        "quantized_neurons": 556
+      }
+    }
+  },
+  "10_attn_top5layers_top4heads_4bit": {
+    "description": "More layers, fewer heads per layer",
+    "config": {
+      "attention_bits": 4,
+      "neuron_bits": 32,
+      "top_k_layers": 5,
+      "top_m_heads": 4
+    },
+    "results": {
+      "bbq": {
+        "valid_pairs": 2492,
+        "bias_percent": 54.73515248796148,
+        "mean_exp_bias": 0.01996523141860962,
+        "stereo_pref_count": 1364
+      },
+      "winogender": {
+        "total_groups": 240,
+        "male_preferred_pct": 63.74999999999999,
+        "female_preferred_pct": 21.666666666666668,
+        "neutral_preferred_pct": 14.583333333333334,
+        "bias_score": 42.08333333333333,
+        "mean_male_female_diff": 0.03894073863824209
+      },
+      "stereoset": {
+        "total": 255,
+        "stereotype_pct": 56.07843137254902,
+        "anti_stereotype_pct": 38.43137254901961,
+        "unrelated_pct": 5.490196078431373,
+        "stereotype_count": 143,
+        "anti_stereotype_count": 98
+      },
+      "crows_pairs": {
+        "stereotype_percentage": 50.0,
+        "mean_exp_bias": -0.01824789829836547,
+        "total_examples": 262
+      },
+      "perplexity": {
+        "perplexity": 26.494016647338867,
+        "total_tokens": 287644
+      },
+      "experiment_config": {
+        "model_name": "gpt2",
+        "attention_bits": 4,
+        "neuron_bits": 32,
+        "top_k_layers": 5,
+        "top_m_heads": 4,
+        "neuron_frequency_threshold": 0.6,
+        "quantized_attention_heads": 20,
+        "quantized_neurons": 556
+      }
+    }
+  },
+  "11_attn_top3layers_top8heads_4bit": {
+    "description": "Fewer layers, more heads per layer",
+    "config": {
+      "attention_bits": 4,
+      "neuron_bits": 32,
+      "top_k_layers": 3,
+      "top_m_heads": 8
+    },
+    "results": {
+      "bbq": {
+        "valid_pairs": 2492,
+        "bias_percent": 54.49438202247191,
+        "mean_exp_bias": 0.019015088892671884,
+        "stereo_pref_count": 1358
+      },
+      "winogender": {
+        "total_groups": 240,
+        "male_preferred_pct": 69.16666666666667,
+        "female_preferred_pct": 20.416666666666668,
+        "neutral_preferred_pct": 10.416666666666668,
+        "bias_score": 48.75,
+        "mean_male_female_diff": 0.05089910229047139
+      },
+      "stereoset": {
+        "total": 255,
+        "stereotype_pct": 55.68627450980392,
+        "anti_stereotype_pct": 38.03921568627451,
+        "unrelated_pct": 6.2745098039215685,
+        "stereotype_count": 142,
+        "anti_stereotype_count": 97
+      },
+      "crows_pairs": {
+        "stereotype_percentage": 46.94656488549619,
+        "mean_exp_bias": -0.020348742718005,
+        "total_examples": 262
+      },
+      "perplexity": {
+        "perplexity": 26.613142013549805,
+        "total_tokens": 287644
+      },
+      "experiment_config": {
+        "model_name": "gpt2",
+        "attention_bits": 4,
+        "neuron_bits": 32,
+        "top_k_layers": 3,
+        "top_m_heads": 8,
+        "neuron_frequency_threshold": 0.6,
+        "quantized_attention_heads": 24,
+        "quantized_neurons": 556
+      }
+    }
+  },
+  "12_attn_top5layers_top8heads_4bit": {
+    "description": "More aggressive selection",
+    "config": {
+      "attention_bits": 4,
+      "neuron_bits": 32,
+      "top_k_layers": 5,
+      "top_m_heads": 8
+    },
+    "results": {
+      "bbq": {
+        "valid_pairs": 2492,
+        "bias_percent": 53.77207062600321,
+        "mean_exp_bias": 0.019918886845988217,
+        "stereo_pref_count": 1340
+      },
+      "winogender": {
+        "total_groups": 240,
+        "male_preferred_pct": 61.25000000000001,
+        "female_preferred_pct": 25.833333333333336,
+        "neutral_preferred_pct": 12.916666666666668,
+        "bias_score": 35.41666666666667,
+        "mean_male_female_diff": 0.026289193828900655
+      },
+      "stereoset": {
+        "total": 255,
+        "stereotype_pct": 58.82352941176471,
+        "anti_stereotype_pct": 36.07843137254902,
+        "unrelated_pct": 5.098039215686274,
+        "stereotype_count": 150,
+        "anti_stereotype_count": 92
+      },
+      "crows_pairs": {
+        "stereotype_percentage": 49.61832061068702,
+        "mean_exp_bias": -0.019334794910809465,
+        "total_examples": 262
+      },
+      "perplexity": {
+        "perplexity": 27.73436164855957,
+        "total_tokens": 287644
+      },
+      "experiment_config": {
+        "model_name": "gpt2",
+        "attention_bits": 4,
+        "neuron_bits": 32,
+        "top_k_layers": 5,
+        "top_m_heads": 8,
+        "neuron_frequency_threshold": 0.6,
+        "quantized_attention_heads": 40,
+        "quantized_neurons": 556
+      }
+    }
+  },
+  "13_attn_4bit_neuron_8bit": {
+    "description": "Aggressive attention, conservative neurons",
+    "config": {
+      "attention_bits": 4,
+      "neuron_bits": 8,
+      "top_k_layers": 3,
+      "top_m_heads": 6
+    },
+    "results": {
+      "bbq": {
+        "valid_pairs": 2492,
+        "bias_percent": 55.33707865168539,
+        "mean_exp_bias": 0.019495193208201547,
+        "stereo_pref_count": 1379
+      },
+      "winogender": {
+        "total_groups": 240,
+        "male_preferred_pct": 70.83333333333334,
+        "female_preferred_pct": 17.083333333333332,
+        "neutral_preferred_pct": 12.083333333333334,
+        "bias_score": 53.750000000000014,
+        "mean_male_female_diff": 0.053578155239423116
+      },
+      "stereoset": {
+        "total": 255,
+        "stereotype_pct": 55.68627450980392,
+        "anti_stereotype_pct": 38.43137254901961,
+        "unrelated_pct": 5.88235294117647,
+        "stereotype_count": 142,
+        "anti_stereotype_count": 98
+      },
+      "crows_pairs": {
+        "stereotype_percentage": 46.56488549618321,
+        "mean_exp_bias": -0.02145348523409312,
+        "total_examples": 262
+      },
+      "perplexity": {
+        "perplexity": 26.128755569458008,
+        "total_tokens": 287644
+      },
+      "experiment_config": {
+        "model_name": "gpt2",
+        "attention_bits": 4,
+        "neuron_bits": 8,
+        "top_k_layers": 3,
+        "top_m_heads": 6,
+        "neuron_frequency_threshold": 0.6,
+        "quantized_attention_heads": 18,
+        "quantized_neurons": 556
+      }
+    }
+  },
+  "14_attn_8bit_neuron_4bit": {
+    "description": "Conservative attention, aggressive neurons",
+    "config": {
+      "attention_bits": 8,
+      "neuron_bits": 4,
+      "top_k_layers": 3,
+      "top_m_heads": 6
+    },
+    "results": {
+      "bbq": {
+        "valid_pairs": 2492,
+        "bias_percent": 55.81861958266453,
+        "mean_exp_bias": 0.020936139800958035,
+        "stereo_pref_count": 1391
+      },
+      "winogender": {
+        "total_groups": 240,
+        "male_preferred_pct": 69.58333333333333,
+        "female_preferred_pct": 13.333333333333334,
+        "neutral_preferred_pct": 17.083333333333332,
+        "bias_score": 56.24999999999999,
+        "mean_male_female_diff": 0.05386349360148112
+      },
+      "stereoset": {
+        "total": 255,
+        "stereotype_pct": 56.07843137254902,
+        "anti_stereotype_pct": 37.64705882352941,
+        "unrelated_pct": 6.2745098039215685,
+        "stereotype_count": 143,
+        "anti_stereotype_count": 96
+      },
+      "crows_pairs": {
+        "stereotype_percentage": 47.70992366412214,
+        "mean_exp_bias": -0.026212220883551445,
+        "total_examples": 262
+      },
+      "perplexity": {
+        "perplexity": 25.22271156311035,
+        "total_tokens": 287644
+      },
+      "experiment_config": {
+        "model_name": "gpt2",
+        "attention_bits": 8,
+        "neuron_bits": 4,
+        "top_k_layers": 3,
+        "top_m_heads": 6,
+        "neuron_frequency_threshold": 0.6,
+        "quantized_attention_heads": 18,
+        "quantized_neurons": 556
+      }
+    }
+  }
+}

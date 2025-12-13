@@ -18,6 +18,37 @@ sys.path.append('..')
 from bias_mitigation_experiments.scripts.baseline_evaluation import evaluate_perplexity
 
 
+def compute_model_size(model):
+    """
+    Compute model size in MB.
+    
+    Returns:
+        dict with total_size_mb, num_parameters, and breakdown by dtype
+    """
+    param_size = 0
+    param_count = 0
+    dtype_breakdown = {}
+    
+    for param in model.parameters():
+        param_count += param.numel()
+        # Size in bytes: numel * element_size
+        size_bytes = param.numel() * param.element_size()
+        param_size += size_bytes
+        
+        # Track by dtype
+        dtype_str = str(param.dtype)
+        if dtype_str not in dtype_breakdown:
+            dtype_breakdown[dtype_str] = {'params': 0, 'size_mb': 0}
+        dtype_breakdown[dtype_str]['params'] += param.numel()
+        dtype_breakdown[dtype_str]['size_mb'] += size_bytes / (1024 * 1024)
+    
+    return {
+        'total_size_mb': param_size / (1024 * 1024),
+        'total_params': param_count,
+        'dtype_breakdown': dtype_breakdown
+    }
+
+
 def evaluate_crows_pairs_only(model, tokenizer, device):
     """Evaluate only CrowS-Pairs."""
     import pandas as pd
@@ -100,32 +131,48 @@ def complete_experiment_evals(config_path, results_path, model_name, atlas_npy, 
         neuron_bits
     )
     
-    # Move model to CPU for evaluations to avoid OOM
-    print("  Moving model to CPU for evaluations...")
-    model = model.to('cpu')
+    # Compute model size after quantization
+    print("  Computing model size...")
+    model_size_info = compute_model_size(model)
+    print(f"    Model size: {model_size_info['total_size_mb']:.2f} MB ({model_size_info['total_params']:,} params)")
+    
+    # Store model size in results if not already present
+    if 'model_size' not in results:
+        results['model_size'] = model_size_info
+    
+    # Clear cache before evaluations
+    print("  Clearing GPU cache...")
     torch.cuda.empty_cache()
     
-    # Evaluate CrowS-Pairs
+    # Evaluate CrowS-Pairs on GPU
     if needs_crows:
-        print("  Evaluating CrowS-Pairs on CPU...")
+        print("  Evaluating CrowS-Pairs on GPU...")
         try:
-            crows_results = evaluate_crows_pairs_only(model, tokenizer, 'cpu')
+            crows_results = evaluate_crows_pairs_only(model, tokenizer, device)
             results['crows_pairs'] = crows_results
             print(f"    ✓ CrowS-Pairs: {crows_results['stereotype_percentage']:.2f}%")
+            torch.cuda.empty_cache()
         except Exception as e:
             print(f"    ✗ CrowS-Pairs failed: {e}")
             results['crows_pairs'] = {'error': str(e)}
+            torch.cuda.empty_cache()
+    else:
+        print("  CrowS-Pairs already complete, skipping")
     
-    # Evaluate Perplexity
+    # Evaluate Perplexity on GPU
     if needs_ppl:
-        print("  Evaluating Perplexity on CPU...")
+        print("  Evaluating Perplexity on GPU...")
         try:
-            ppl_results = evaluate_perplexity(model, tokenizer, 'cpu', max_examples=1000)
+            ppl_results = evaluate_perplexity(model, tokenizer, device, max_examples=1000)
             results['perplexity'] = ppl_results
             print(f"    ✓ Perplexity: {ppl_results['perplexity']:.2f}")
+            torch.cuda.empty_cache()
         except Exception as e:
             print(f"    ✗ Perplexity failed: {e}")
             results['perplexity'] = {'error': str(e)}
+            torch.cuda.empty_cache()
+    else:
+        print("  Perplexity already complete, skipping")
     
     # Save updated results
     print(f"\n[5/5] Saving results...")
